@@ -1,0 +1,227 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>skera false cuts at transcript sequence</title><style>
+body{font:15px/1.5 Helvetica,Arial,sans-serif;color:#1B1F24;background:#FFFFFF;margin:0;padding:24px 20px 60px}
+main{max-width:1100px;margin:0 auto} h1{font-size:24px;margin:0 0 6px} h2{font-size:18px;margin:36px 0 6px}
+p,li{max-width:95ch} ul{padding-left:20px;margin:4px 0 10px} .note{color:#5B636E;font-size:14px}
+pre{font:13px/1.55 Menlo,Consolas,monospace;overflow-x:auto;background:#FAFBFC;border:1px solid #E2E7EC;padding:12px;border-radius:4px}
+.pos{color:#8A939C} .adapter{background:#1B1F24;color:#FFFFFF;font-weight:600}
+.tso{background:#9CC3E6;text-decoration:underline} .r1{background:#F4D2DF} .false{background:#F6C445;outline:2px dashed #9A6A00}
+.key span{display:inline-block;padding:0 6px;margin-right:10px;font:13px Menlo,Consolas,monospace}
+</style></head><body><main>
+<h1>What skera writes when it cuts at a look-alike sequence</h1>
+<p class="note">HiFi reads from the BD144 ND library, from the first 200,000 reads of the cell. For each of two transcript positions: a read in which
+skera cuts there, the two S-reads it writes from that read, and a read in which the same sequence sits in another slot and is left whole.
+Positions are 1-based on the shown sequence; hover over a coloured stretch for its name and coordinates. The same records are in false_cut_sites.fasta.</p>
+<p class="key"><span class="adapter">adapter</span><span class="tso">TSO</span><span class="r1">Read1</span><span class="false">bases skera removes</span>
+<span style="padding:0">lowercase: cDNA</span></p>
+<h2>PPIF: skera cuts inside the second molecule</h2><p class='note'>PPIF_cut BD144_ND zm=3736937 read positions 2787-6818 of 15755 (adapter C to adapter E)</p><ul><li>UPPERCASE: adapters and the bases skera removes; TSO and Read1 positions listed below</li><li>skera does not cut at the real adapter D (exact match) and removes CCGGAGGAGGAGG (13 bases, 1 edit from a part of the reverse complement of adapter D, ATTCTGGAGGAGGAGGT), transcript position chr10:79347666, inside the next molecule</li><li>skera S-reads here: 18-3774 (C to D); 3788-4015 (D to E). This position: 465 false cuts in the calibration set; skera cuts 456 of its 456 copies in the molecule after adapter D and 0 of 2624 in other slots</li></ul>
+<pre><span class="pos">     1</span>  <span class="adapter" title="C (adapter), 1-17">ACTCTGTCAGGTCCGAT</span>ct<span class="r1" title="R1 (Read1), 20-39">acacgacgctcttccgatct</span>agttatcaccgtgattctccttagacatgctagcgacgatccaattttttttttttttttt
+<span class="pos">   101</span>  tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttcagaagtaaaa
+<span class="pos">   201</span>  gatttttattgttctatagacacttctgaaaagagatctaattgagaaaatatacaaagcatttaagagtttcatccccagagactgactgaaggcgtta
+<span class="pos">   301</span>  cagccctcctctccaaggctcagggctgagaacggttagcatatcgaatgatcagtaaaaacatgcaaaagtgagaaggaaagggaaaaaggtgcattcc
+<span class="pos">   401</span>  cctaagctgagggggatggaatttcagaacagaggaggcagggtggacaagtaccaggtggctctccctttccctctgtgttatctttcaaaacagttcc
+<span class="pos">   501</span>  aagcttggagaaagcaatgagctccacctactcagcagaacccacggctcgtcccccgtggacgtgactgagcagtgaccttgcctgccccgttcctcag
+<span class="pos">   601</span>  ccgcccatcccactgccttgactgaggggaccctgcttgtgctcctggggggcaggactgggggtcctagctccttgcttctttggttccactcagagaa
+<span class="pos">   701</span>  cagttgtgcttgacggactcatccccactccccaaactccaagctcctgctggtgggctgaaggcactgacagagtccctgggacacccccaggtagcca
+<span class="pos">   801</span>  ccttctcttgtgctctggtgggtccctccctgggcacatcgtcccatcctcagctcaagccccaggtctaggaatagggacagtgaagaaagtgtaccct
+<span class="pos">   901</span>  ccaagaaaaagcttctgaggacttttctaattgtgcagatacttctgaagcccatgccgccccgcccccacagccccatccccttgcccagggcctcaca
+<span class="pos">  1001</span>  tgcccggctcccccaaccggtccttccccttgggctgccggtgcagctgtgggcccaggctttggcaggcccagcttcaagacagtgggacacagaaaac
+<span class="pos">  1101</span>  actttgcagcatcgcctctccctccgccacacccaggtcagcagagatgggccccccaccgagagatcacagctctggtacagggaggtgggcagggttg
+<span class="pos">  1201</span>  gagaggaatggagagacatgtcacctctatagaaacgcgtccaaagtacaagctaagcagggggaaggaggagggccagagagcagccggaaagaagaaa
+<span class="pos">  1301</span>  agaggaacacggcagggggttctgggggaggagggcctcacaccaccccgcagatgagcgtctccaccacgaaggtgttctcgaagtggcggatggcatt
+<span class="pos">  1401</span>  gcagttcttggccccacgcttgttgatccgcctccgcgttgcccggcgccggagccggtaggtgtctttcccgttgcacaggtggtagatgaaggacccc
+<span class="pos">  1501</span>  agggcctccttgtcactgacatgctccgtgaccaccatctcctcctggatgatgtacgtctgcggcaggtaggtccccctcttcacgttcatgaggagct
+<span class="pos">  1601</span>  cccagaagttgcgagggggcagcacaatggtggtgttgagttcgatgacatagcacttgtccagggagatatcatggtacgcagtcagaccccgctggaa
+<span class="pos">  1701</span>  gtcatggatgatgtctgcagggtcaccgccgccaaactggggcacaggcacgttgatgcgctcgtagttctcgtcgaggtagattttcacatcctcttcc
+<span class="pos">  1801</span>  agctccatctgagtccggacctgggaggacagggagtcctcatacagcacaccacagcggaagaagttatctcgggccagctgtgcaagaaagaagtatc
+<span class="pos">  1901</span>  tgtagatgtagacagaggcgaacacgaggcccatgagcagcacgaccatgcccatcgacaggtagcacacgccgcccactgagctccccctcttggatcg
+<span class="pos">  2001</span>  atgttgtgggggctgctcctccctagccggcgtcagcaggatctcggtggccgaggccggcgcaggggccgacgccgacgccttgtcagccttgtcgccc
+<span class="pos">  2101</span>  ttgatgccagccacggcgggctggaagctaatcttcaccatggctgcgccggcccgcgcgtccgccccgcagcctctgccggtgcagcctcggtctctgc
+<span class="pos">  2201</span>  ctccgccgctccgagctctcccat<span class="tso" title="TSO' (TSO), 2225-2249">gtactctgcgttgataccactgctt</span><span class="adapter" title="D (adapter), 2250-2266">ACCTCCTCCTCCAGAAT</span>ct<span class="r1" title="R1 (Read1), 2269-2288">acacgacgctcttccgatct</span>gtggaatcgacg
+<span class="pos">  2301</span>  tggttgagacgtgacaatgctcgctgatgaatcttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+<span class="pos">  2401</span>  tttttttttcatagaaaataggatttattttcacatttaaggtgaacacaaatccatgttccagaaatgttttatgcataacacatcatgagtagattga
+<span class="pos">  2501</span>  atttctttaacacacagaaaaatcaaagcctaccaggaaatgcttccctccggagcacaggagcttacaggccacttctgttagcaacacaggaattcac
+<span class="pos">  2601</span>  attgtctaggcacagctcaagtgaggtttgttcccaggttcaactgctcctacccccatgggccctcctcaaaaacgacagcagcaaaccaacaggcttc
+<span class="pos">  2701</span>  acagtaaccaggaggaaagatctcagcgggggaaccttcacaaaagccctgagttgtgtttcaaaagccaagctctggggtctgtggcctgtgtcaccaa
+<span class="pos">  2801</span>  ctcaggtcacaccacagcacggggaagttagtgttgcagtttcacttctagtcaatcttgttaattaaattatcccaattaggaagacaatattaaacag
+<span class="pos">  2901</span>  gtattagagtccttttgcaaaactgactgtcccccttggtcaaggaaaagactttcacttggatggcaacccatcaccatcaccatgtccaaggcacaga
+<span class="pos">  3001</span>  tgaatctgggctgggcaatcacaggcaatgcttgacaaggggtgggtgacatcatgtccacaaagatgcccagaaatgaggtcgtgaggaagggtgggta
+<span class="pos">  3101</span>  ttaggaagcaatgtggtgggtcctggccgaggtctaacatccctagcagccttcctcaggcacactgtgacagtggagtgggcacacgtatcgtttcagg
+<span class="pos">  3201</span>  caccttggctgacagcccaacgcggccacctgggtgcatggacatttgcagctgccaccatgccagcaccctggccacagattagctcaactggccacag
+<span class="pos">  3301</span>  cctgtgatgacaatcttcttggatgtcctcccactcttagagccgaaagattctattttcttcacgacgtccatgccctacttgacgtgaccgaacacaa
+<span class="pos">  3401</span>  catgcttgccatccaaccagtctgtctttatggtgcagatgaagaactgggagccgttggtgttaggaccagcattagccatggacaggacacctggccc
+<span class="pos">  3501</span>  cacgtgcttcagtgtaaagttctcgtcaggaaagcggcttccgtagatggacttcccgcctgtgccattgtggttggtgaagtcgcccgcctggcacatg
+<span class="pos">  3601</span>  aaggaagggatcaccctgtggaaggtggagcctttgtagccgaagcccttctcaccagtgcacagggctctgaagttctcagctgtctttgggacgacat
+<span class="pos">  3701</span>  ctgccttcagctccagcaccacgcggccgagcggcttcccgttggcgtccacgtccaggtacacgagcgggttc<span class="false" title="removed (bases skera removes as an adapter at this transcript position), 3775-3787">CCGGAGGAGGAGG</span>aagaggacgggtc
+<span class="pos">  3801</span>  gccggagcccttgctgcaggcgcgggccgcggggaggcgcagcggcacggagcgcgggacggagagcaggccgagccagcgggagccgcagcgcagcgcc
+<span class="pos">  3901</span>  agcatcgcgggcgcgggtcgggcgggacacgggcggggagaacacagaactcaaactgacgtcgcgcgcgcccagaaggccgagtcccat<span class="tso" title="TSO' (TSO), 3991-4015">gtactctgcg</span>
+<span class="pos">  4001</span>  <span class="tso" title="TSO' (TSO), 3991-4015">ttgataccactgctt</span><span class="adapter" title="E (adapter), 4016-4032">AACCGGACACACTTAGT</span></pre>
+<h2>PPIF: First S-read: a chimera</h2><p class='note'>PPIF_cut_chimera BD144_ND zm=3736937 read positions 2804-6560</p><ul><li>UPPERCASE: adapters; TSO and Read1 positions listed below</li><li>the S-read skera writes before the cut and labels C to D: one whole molecule, the real adapter D and the first 1508 bases of the next molecule</li></ul>
+<pre><span class="pos">     1</span>  ct<span class="r1" title="R1 (Read1), 3-22">acacgacgctcttccgatct</span>agttatcaccgtgattctccttagacatgctagcgacgatccaatttttttttttttttttttttttttttttttttt
+<span class="pos">   101</span>  ttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttcagaagtaaaagatttttattgttctat
+<span class="pos">   201</span>  agacacttctgaaaagagatctaattgagaaaatatacaaagcatttaagagtttcatccccagagactgactgaaggcgttacagccctcctctccaag
+<span class="pos">   301</span>  gctcagggctgagaacggttagcatatcgaatgatcagtaaaaacatgcaaaagtgagaaggaaagggaaaaaggtgcattcccctaagctgagggggat
+<span class="pos">   401</span>  ggaatttcagaacagaggaggcagggtggacaagtaccaggtggctctccctttccctctgtgttatctttcaaaacagttccaagcttggagaaagcaa
+<span class="pos">   501</span>  tgagctccacctactcagcagaacccacggctcgtcccccgtggacgtgactgagcagtgaccttgcctgccccgttcctcagccgcccatcccactgcc
+<span class="pos">   601</span>  ttgactgaggggaccctgcttgtgctcctggggggcaggactgggggtcctagctccttgcttctttggttccactcagagaacagttgtgcttgacgga
+<span class="pos">   701</span>  ctcatccccactccccaaactccaagctcctgctggtgggctgaaggcactgacagagtccctgggacacccccaggtagccaccttctcttgtgctctg
+<span class="pos">   801</span>  gtgggtccctccctgggcacatcgtcccatcctcagctcaagccccaggtctaggaatagggacagtgaagaaagtgtaccctccaagaaaaagcttctg
+<span class="pos">   901</span>  aggacttttctaattgtgcagatacttctgaagcccatgccgccccgcccccacagccccatccccttgcccagggcctcacatgcccggctcccccaac
+<span class="pos">  1001</span>  cggtccttccccttgggctgccggtgcagctgtgggcccaggctttggcaggcccagcttcaagacagtgggacacagaaaacactttgcagcatcgcct
+<span class="pos">  1101</span>  ctccctccgccacacccaggtcagcagagatgggccccccaccgagagatcacagctctggtacagggaggtgggcagggttggagaggaatggagagac
+<span class="pos">  1201</span>  atgtcacctctatagaaacgcgtccaaagtacaagctaagcagggggaaggaggagggccagagagcagccggaaagaagaaaagaggaacacggcaggg
+<span class="pos">  1301</span>  ggttctgggggaggagggcctcacaccaccccgcagatgagcgtctccaccacgaaggtgttctcgaagtggcggatggcattgcagttcttggccccac
+<span class="pos">  1401</span>  gcttgttgatccgcctccgcgttgcccggcgccggagccggtaggtgtctttcccgttgcacaggtggtagatgaaggaccccagggcctccttgtcact
+<span class="pos">  1501</span>  gacatgctccgtgaccaccatctcctcctggatgatgtacgtctgcggcaggtaggtccccctcttcacgttcatgaggagctcccagaagttgcgaggg
+<span class="pos">  1601</span>  ggcagcacaatggtggtgttgagttcgatgacatagcacttgtccagggagatatcatggtacgcagtcagaccccgctggaagtcatggatgatgtctg
+<span class="pos">  1701</span>  cagggtcaccgccgccaaactggggcacaggcacgttgatgcgctcgtagttctcgtcgaggtagattttcacatcctcttccagctccatctgagtccg
+<span class="pos">  1801</span>  gacctgggaggacagggagtcctcatacagcacaccacagcggaagaagttatctcgggccagctgtgcaagaaagaagtatctgtagatgtagacagag
+<span class="pos">  1901</span>  gcgaacacgaggcccatgagcagcacgaccatgcccatcgacaggtagcacacgccgcccactgagctccccctcttggatcgatgttgtgggggctgct
+<span class="pos">  2001</span>  cctccctagccggcgtcagcaggatctcggtggccgaggccggcgcaggggccgacgccgacgccttgtcagccttgtcgcccttgatgccagccacggc
+<span class="pos">  2101</span>  gggctggaagctaatcttcaccatggctgcgccggcccgcgcgtccgccccgcagcctctgccggtgcagcctcggtctctgcctccgccgctccgagct
+<span class="pos">  2201</span>  ctcccat<span class="tso" title="TSO' (TSO), 2208-2232">gtactctgcgttgataccactgctt</span><span class="adapter" title="D (adapter), 2233-2249">ACCTCCTCCTCCAGAAT</span>ct<span class="r1" title="R1 (Read1), 2252-2271">acacgacgctcttccgatct</span>gtggaatcgacgtggttgagacgtgacaa
+<span class="pos">  2301</span>  tgctcgctgatgaatcttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttcatagaaa
+<span class="pos">  2401</span>  ataggatttattttcacatttaaggtgaacacaaatccatgttccagaaatgttttatgcataacacatcatgagtagattgaatttctttaacacacag
+<span class="pos">  2501</span>  aaaaatcaaagcctaccaggaaatgcttccctccggagcacaggagcttacaggccacttctgttagcaacacaggaattcacattgtctaggcacagct
+<span class="pos">  2601</span>  caagtgaggtttgttcccaggttcaactgctcctacccccatgggccctcctcaaaaacgacagcagcaaaccaacaggcttcacagtaaccaggaggaa
+<span class="pos">  2701</span>  agatctcagcgggggaaccttcacaaaagccctgagttgtgtttcaaaagccaagctctggggtctgtggcctgtgtcaccaactcaggtcacaccacag
+<span class="pos">  2801</span>  cacggggaagttagtgttgcagtttcacttctagtcaatcttgttaattaaattatcccaattaggaagacaatattaaacaggtattagagtccttttg
+<span class="pos">  2901</span>  caaaactgactgtcccccttggtcaaggaaaagactttcacttggatggcaacccatcaccatcaccatgtccaaggcacagatgaatctgggctgggca
+<span class="pos">  3001</span>  atcacaggcaatgcttgacaaggggtgggtgacatcatgtccacaaagatgcccagaaatgaggtcgtgaggaagggtgggtattaggaagcaatgtggt
+<span class="pos">  3101</span>  gggtcctggccgaggtctaacatccctagcagccttcctcaggcacactgtgacagtggagtgggcacacgtatcgtttcaggcaccttggctgacagcc
+<span class="pos">  3201</span>  caacgcggccacctgggtgcatggacatttgcagctgccaccatgccagcaccctggccacagattagctcaactggccacagcctgtgatgacaatctt
+<span class="pos">  3301</span>  cttggatgtcctcccactcttagagccgaaagattctattttcttcacgacgtccatgccctacttgacgtgaccgaacacaacatgcttgccatccaac
+<span class="pos">  3401</span>  cagtctgtctttatggtgcagatgaagaactgggagccgttggtgttaggaccagcattagccatggacaggacacctggccccacgtgcttcagtgtaa
+<span class="pos">  3501</span>  agttctcgtcaggaaagcggcttccgtagatggacttcccgcctgtgccattgtggttggtgaagtcgcccgcctggcacatgaaggaagggatcaccct
+<span class="pos">  3601</span>  gtggaaggtggagcctttgtagccgaagcccttctcaccagtgcacagggctctgaagttctcagctgtctttgggacgacatctgccttcagctccagc
+<span class="pos">  3701</span>  accacgcggccgagcggcttcccgttggcgtccacgtccaggtacacgagcgggttc</pre>
+<h2>PPIF: Second S-read: a fragment</h2><p class='note'>PPIF_cut_fragment BD144_ND zm=3736937 read positions 6574-6801</p><ul><li>TSO and Read1 positions listed below</li><li>the S-read skera writes after the cut and labels D to E: the last 228 bases of the cut molecule, without its Read1 end and cell label</li></ul>
+<pre><span class="pos">     1</span>  aagaggacgggtcgccggagcccttgctgcaggcgcgggccgcggggaggcgcagcggcacggagcgcgggacggagagcaggccgagccagcgggagcc
+<span class="pos">   101</span>  gcagcgcagcgccagcatcgcgggcgcgggtcgggcgggacacgggcggggagaacacagaactcaaactgacgtcgcgcgcgcccagaaggccgagtcc
+<span class="pos">   201</span>  cat<span class="tso" title="TSO' (TSO), 204-228">gtactctgcgttgataccactgctt</span></pre>
+<h2>PPIF: The same sequence in another slot: not cut</h2><p class='note'>PPIF_not_cut BD144_ND zm=1836688 read positions 2-1727 of 13288 (adapter A to adapter B)</p><ul><li>UPPERCASE: adapters and the bases skera removes in other reads; TSO and Read1 positions listed below</li><li>the same transcript sequence, with CCGGAGGAGGAGG at 1475-1487, in the molecule between adapters A and B: skera does not cut and writes the molecule as one S-read, 18-1709</li></ul>
+<pre><span class="pos">     1</span>  <span class="adapter" title="A (adapter), 1-17">AGCTTACTTGTGAAGAT</span>ct<span class="r1" title="R1 (Read1), 20-39">acacgacgctcttccgatct</span>gtgtaacagaggtgaatcatagttgacaagtctggtaccacaaggtttttttttttttttt
+<span class="pos">   101</span>  tttttttttttccatagaaaataggatttattttcacatttaaggtgaacacaaatccatgttccagaaatgttttatgcataacacatcatgagtagat
+<span class="pos">   201</span>  tgaatttctttaacacacagaaaatcaaagcctaccaggaaaatgcttccctccggagcacaggagcttacaggccacttctgttagcaacacaggaatt
+<span class="pos">   301</span>  cacattgtctaggcacagctcaagtgaggtttgttcccaggttcaactgctcctacccccatggggccctcctcaaaaacgacagcagcaaaccaacagg
+<span class="pos">   401</span>  cttcacagtaaccaggaggaaagatctcagcgggggaaccttcacaaaagccctgagttgtgtttcaaaagccaagctctggggtctgtggcctgtgtca
+<span class="pos">   501</span>  ccaactcaggtcacaccacagcacggggaagttagtgttgcagtttcacttctagtcaatcttgttaattaaattatcccaattaggaagacaatattaa
+<span class="pos">   601</span>  acaggtattagagtccttttgcaaactgactgtcccccttggtcaaggaaaagactttcacttggatggcaaccatcaccatcaccatgtccaaggcaca
+<span class="pos">   701</span>  gatgaatctgggctgggcaatcacaggcaatgcttgacaaggggtgggtgacatcatgtccacaaagatgcccagaaatgaggtcgtgaggaagggtggg
+<span class="pos">   801</span>  tattaggaagcaatgtggtgggtcctggccgaggtctaacatccctagcagccttcctcaggcacactgtgacagtggagtgggtacacgtatcgttcag
+<span class="pos">   901</span>  gcaccttggctgacagcccaacgcggccacctgggtgcatggacatttgcagctgccaccatgccagcaccctggccacagattagctcaactggccaca
+<span class="pos">  1001</span>  gtctgtgatgacaatcttcttggatgtcctcccactcttagagccgaaagatcctattttcttcacgacgtccatgccctctttgacgtgaccgaacaca
+<span class="pos">  1101</span>  acatgcttgccatccaaccagtctgtctttatggtgcagatgaagaactgggagccgttggtgttaggaccagcattagccatggacaggacacctggcc
+<span class="pos">  1201</span>  ccacgtgcttcagtgtaaagttctcgtcaggaaagcggcttccgtagatggacttcccgcctgtgccattgtggttggtgaagtcgcccgcctggcacat
+<span class="pos">  1301</span>  gaaggaaggatcaccctgtggaaggtggagcctttgtagccgaagcccttctcaccagtgcacagggctctgaagttctcagctgtctttgggacgacat
+<span class="pos">  1401</span>  ctgccttcagctccagcaccacgcggccgagcggcttcccgttggcgtccacgtccaggtacacgagcgggttc<span class="false" title="same_bases (bases skera removes as an adapter at this transcript position), 1475-1487">CCGGAGGAGGAGG</span>aagaggacgggtc
+<span class="pos">  1501</span>  gccggagcccttgctgcaggcgcgggccgcggggaggcgcagcggcacggagcgcgggacggagagcaggccgagccagcgggagccgcagcgcagcgcc
+<span class="pos">  1601</span>  agcatcgcgggcgcgggtcgggcgggacacgggcggggagaacacagaactcaaactgacgtcgcgcgcgcccagaagcccat<span class="tso" title="TSO' (TSO), 1684-1709">gtactctgacgttgata</span>
+<span class="pos">  1701</span>  <span class="tso" title="TSO' (TSO), 1684-1709">ccactgctt</span><span class="adapter" title="B (adapter), 1710-1726">ACTTGTAAGCTGTCTAT</span></pre>
+<h2>TUBA1B: skera cuts inside the second molecule</h2><p class='note'>TUBA1B_cut BD144_ND zm=3346043 read positions 710-4856 of 13049 (adapter B to adapter D)</p><ul><li>UPPERCASE: adapters and the bases skera removes; TSO and Read1 positions listed below</li><li>skera does not cut at the real adapter C (exact match) and removes ATTCTGTCAGGTC (13 bases, 1 edit from a part of adapter C ACTCTGTCAGGTCCGAT), transcript position chr12:49128550, inside the next molecule</li><li>skera S-reads here: 18-3241 (B to C); 3255-4130 (C to D). This position: 430 false cuts in the calibration set; skera cuts 467 of its 467 copies in the molecule after adapter C and 1 of 2761 in other slots</li></ul>
+<pre><span class="pos">     1</span>  <span class="adapter" title="B (adapter), 1-17">ACTTGTAAGCTGTCTAT</span>ct<span class="r1" title="R1 (Read1), 20-39">acacgacgctcttccgatct</span>tctcgttctgtgaatcgcgtcggacagcgtgttagcccgtggatttttttttttttttttt
+<span class="pos">   101</span>  tttttttttttttttttttttttttttttttttttttttttttttttttacaattttattgagcaaaatttatttttatatgtacatacaagagacatat
+<span class="pos">   201</span>  tctttgacatataaaaaatacagaaatatttacatgtatacaaaaatattaaaacagatttcagaaataaggaaaacaagcaagtttttacaaaggatac
+<span class="pos">   301</span>  tttcttgggaaatacacacaatgaaaaaaagctttagaaaggtgacaatacatttaatagactccagaagttgatatttctgttggtatcaattgagtaa
+<span class="pos">   401</span>  gaggaatataaaatgtctgaaatgctaacagatggaaaaccagacatatttaagactgtctaggtaaaattgcatgggtttcctttaccataaaattgaa
+<span class="pos">   501</span>  tcaatttttttttaccctcagtatcactatctacttttccttttttcttaaaatatttaaattgtttgatttgtattgagaattttaaactttttctcat
+<span class="pos">   601</span>  taaattgtaaaaatattttaagaggttgtctatcctctttatcttctggggggaaaaaaacctcaggatactacaccgatttcaacataaaattgaaaat
+<span class="pos">   701</span>  cacaatacaattttttttttaagttaaaacctaacattttctaactaacattcatgatcagtaacaattgatttaataagagatcacaatcttcgtaaat
+<span class="pos">   801</span>  tctttttgcttttctttgtaccaggcaggggacctattttacaactggctttgaggagcttgccatctgaacagtctttagtagtatgataattacagag
+<span class="pos">   901</span>  acacttcgtacaataatcaaatccacagccttctcgtttgcaggttgcccgttgtaaatagcaatcatattttgcaggtgaattacagcgaatacaggct
+<span class="pos">  1001</span>  ttgaggctttcgttctttttcaatgtcttggcaacctcagagaattcattgtgtcgactataagtagaacctttctgatcaccttgattggataacttgg
+<span class="pos">  1101</span>  tttgagcatcttttttgagagaagtctgggctgctgatttctgaacagaagccagtggggttctgaacataacatattctctggttgaagcatgaggtga
+<span class="pos">  1201</span>  aaatttattgttgttttcggtaactctttgtattgctttactgtacaactggaatgcccccttatcatcttctaggatcttcttccaagttgtgctcact
+<span class="pos">  1301</span>  ttagacacattgattaagtccatgtcactgagttgtgctaaaatagttgctaagacatgtctgagtccccttcgaaagagttcgctgagaatatctacac
+<span class="pos">  1401</span>  attctaggcccatttttctgccaattatattctgcagtctaaaatttcctctggctataatttccttcagcatctcccgatctactttaggatttcgttt
+<span class="pos">  1501</span>  tgcattcttttttaatgttgaacaaaccactttttcaaaatgaagaactggcagcaagtttttgttgggatattggtctgggctttgtatttgtagcagg
+<span class="pos">  1601</span>  caggattgtagactgtcaccgaaattctcctccaggaggctaccttcttcatgttcactgaggccactttgtagagaaaatgaggaatagccactgtctt
+<span class="pos">  1701</span>  cataaagtctactggtctctagtgcttctatttcatttgtactattaagtgtctgttgcacatgttgattttccttgttatgcaagcgcttgctttcagt
+<span class="pos">  1801</span>  ttcaagttctacaatcctagggctcacaatcggtgacccaatacatgacagcctttcatagtctttaatgcagtctttacaggaaccttccaaatatgca
+<span class="pos">  1901</span>  ggggtgtaggaaactagtcttccaatgtcatcaggttttaccagtttaagtccggaatgaacatggttacaattaaaatcacacttcattttgacagaaa
+<span class="pos">  2001</span>  gggtagaactttcttctttacaactatccgagggtcgagggcgcccggcggctgtcactgcgctggggctggcgctgcaggagcagcggggtggccgtag
+<span class="pos">  2101</span>  ggcgcagctgcaggggcgccggctcatgccagccgacgtggagtctgcctcaggtggaggaaccgctccgggggcagctgagcaacctgcctgcttcaca
+<span class="pos">  2201</span>  gacctgtatcccat<span class="tso" title="TSO' (TSO), 2215-2239">gtactctgcgttgataccactgctt</span><span class="adapter" title="C (adapter), 2240-2256">ACTCTGTCAGGTCCGAT</span>ct<span class="r1" title="R1 (Read1), 2259-2278">acacgacgctcttccgatct</span>tgctggcacgtgagttgccagg
+<span class="pos">  2301</span>  acattgtgcgacgaagctgatttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+<span class="pos">  2401</span>  ttttttttttttttttttttttttttttttacttttttttttttttttttttttttttttttttttttttttttttgatgttaatgactttactttgaga
+<span class="pos">  2501</span>  tatgatggaaaaatattacaggtacacatggaaaagacatgatcaccaagtgaaaacaatctaaccagaaagctttaacatctgtcagttaagctgaagc
+<span class="pos">  2601</span>  tgaaattctgggagcatgacatgctgcagggccaaaaggaatggataattagtattcctctccttcttcctcaccctctccttcaacagaatccacacca
+<span class="pos">  2701</span>  acctcctcataatccttctcaagggcagccatatcttcacgggcctctgaaaactcgccttcctccatcccctcacccacgtaccagtgaacaaaggcac
+<span class="pos">  2801</span>  gcttggcatacatcaggtcaaacttgtggtccaggcgagcccaggcctcagcaatggctgtggtgtcgctcagcatgcacacagctctctgtaccttggc
+<span class="pos">  2901</span>  caggtctccaccaggcaccacagtgggaggctggtagttgatgccaaccttgaagccagtggggcaccaaaccacaaactggatgctgcgcttggttttg
+<span class="pos">  3001</span>  atggtggcaatggcagcattgacatctttgggaaccacgtcaccacggtacaacaggcagcaagccatgtatttaccatggcgagggtcacatttcacca
+<span class="pos">  3101</span>  tctggttggctggctcaaagcaagcattggtgatctctgctacagaaagctgttcatggtaggctttctcagcagagatgacaggggcatatgtggccag
+<span class="pos">  3201</span>  agggaagtggatgcgggggtagggcaccaggttggtctgga<span class="false" title="removed (bases skera removes as an adapter at this transcript position), 3242-3254">ATTCTGTCAGGTC</span>aacattcagggctccatcaaatctcagggaagcagtgatggaggac
+<span class="pos">  3301</span>  acaatctggctaataaggcggttaaggttagtgtaggttgggcgctcgatatcgaggtttctacgacagatgtcatagatggcctcattgtctaccatga
+<span class="pos">  3401</span>  aggcacaatcagagtgctccagggtggtgtgggtggtgaggatggagttgtagggctcaactacagctgtggaaacctggggtgccgggtaaatggagaa
+<span class="pos">  3501</span>  ctccagcttggatttcttgccataatcaactgagagacgttccatgagcagggaggtgaacccagaaccagttcccccaccaaagctgtggaaaaccaag
+<span class="pos">  3601</span>  aagccctgaagaccggtgcactggtcagccagcttgcgaattcggtccaacacaaggtcaatgatctccttgccaatggtgtagtgccctcgggcatagt
+<span class="pos">  3701</span>  tattggcagcatcttccttgcctgtgatgagctgctcagggtggaagagctggcggtaggtgccagtgcgaacttcatcaatgactgtgggttccaagtc
+<span class="pos">  3801</span>  tacaaacacagcccggggcacgtgcttgccagcgcccgtctcactgaagaaggtgttgaaggagtcatctcctcccccaatggtcttgtcacttggcatc
+<span class="pos">  3901</span>  tggccatcgggctggatgccgtgttccaggcagtagagctcccagcaggcattgccaatctggacaccagcctggccaacgtggatggagatgcactcac
+<span class="pos">  4001</span>  gcatagtggctagggattaggaggcgaaggcgacaggagcagacaccgggtcccggttaccgtccccgacaagctaagagtcgaggtaagtaacgcactc
+<span class="pos">  4101</span>  cccat<span class="tso" title="TSO' (TSO), 4106-4130">gtactctgcgttgataccactgctt</span><span class="adapter" title="D (adapter), 4131-4147">ACCTCCTCCTCCAGAAT</span></pre>
+<h2>TUBA1B: First S-read: a chimera</h2><p class='note'>TUBA1B_cut_chimera BD144_ND zm=3346043 read positions 727-3950</p><ul><li>UPPERCASE: adapters; TSO and Read1 positions listed below</li><li>the S-read skera writes before the cut and labels B to C: one whole molecule, the real adapter C and the first 985 bases of the next molecule</li></ul>
+<pre><span class="pos">     1</span>  ct<span class="r1" title="R1 (Read1), 3-22">acacgacgctcttccgatct</span>tctcgttctgtgaatcgcgtcggacagcgtgttagcccgtggattttttttttttttttttttttttttttttttttt
+<span class="pos">   101</span>  ttttttttttttttttttttttttttttttttacaattttattgagcaaaatttatttttatatgtacatacaagagacatattctttgacatataaaaa
+<span class="pos">   201</span>  atacagaaatatttacatgtatacaaaaatattaaaacagatttcagaaataaggaaaacaagcaagtttttacaaaggatactttcttgggaaatacac
+<span class="pos">   301</span>  acaatgaaaaaaagctttagaaaggtgacaatacatttaatagactccagaagttgatatttctgttggtatcaattgagtaagaggaatataaaatgtc
+<span class="pos">   401</span>  tgaaatgctaacagatggaaaaccagacatatttaagactgtctaggtaaaattgcatgggtttcctttaccataaaattgaatcaatttttttttaccc
+<span class="pos">   501</span>  tcagtatcactatctacttttccttttttcttaaaatatttaaattgtttgatttgtattgagaattttaaactttttctcattaaattgtaaaaatatt
+<span class="pos">   601</span>  ttaagaggttgtctatcctctttatcttctggggggaaaaaaacctcaggatactacaccgatttcaacataaaattgaaaatcacaatacaattttttt
+<span class="pos">   701</span>  tttaagttaaaacctaacattttctaactaacattcatgatcagtaacaattgatttaataagagatcacaatcttcgtaaattctttttgcttttcttt
+<span class="pos">   801</span>  gtaccaggcaggggacctattttacaactggctttgaggagcttgccatctgaacagtctttagtagtatgataattacagagacacttcgtacaataat
+<span class="pos">   901</span>  caaatccacagccttctcgtttgcaggttgcccgttgtaaatagcaatcatattttgcaggtgaattacagcgaatacaggctttgaggctttcgttctt
+<span class="pos">  1001</span>  tttcaatgtcttggcaacctcagagaattcattgtgtcgactataagtagaacctttctgatcaccttgattggataacttggtttgagcatcttttttg
+<span class="pos">  1101</span>  agagaagtctgggctgctgatttctgaacagaagccagtggggttctgaacataacatattctctggttgaagcatgaggtgaaaatttattgttgtttt
+<span class="pos">  1201</span>  cggtaactctttgtattgctttactgtacaactggaatgcccccttatcatcttctaggatcttcttccaagttgtgctcactttagacacattgattaa
+<span class="pos">  1301</span>  gtccatgtcactgagttgtgctaaaatagttgctaagacatgtctgagtccccttcgaaagagttcgctgagaatatctacacattctaggcccattttt
+<span class="pos">  1401</span>  ctgccaattatattctgcagtctaaaatttcctctggctataatttccttcagcatctcccgatctactttaggatttcgttttgcattcttttttaatg
+<span class="pos">  1501</span>  ttgaacaaaccactttttcaaaatgaagaactggcagcaagtttttgttgggatattggtctgggctttgtatttgtagcaggcaggattgtagactgtc
+<span class="pos">  1601</span>  accgaaattctcctccaggaggctaccttcttcatgttcactgaggccactttgtagagaaaatgaggaatagccactgtcttcataaagtctactggtc
+<span class="pos">  1701</span>  tctagtgcttctatttcatttgtactattaagtgtctgttgcacatgttgattttccttgttatgcaagcgcttgctttcagtttcaagttctacaatcc
+<span class="pos">  1801</span>  tagggctcacaatcggtgacccaatacatgacagcctttcatagtctttaatgcagtctttacaggaaccttccaaatatgcaggggtgtaggaaactag
+<span class="pos">  1901</span>  tcttccaatgtcatcaggttttaccagtttaagtccggaatgaacatggttacaattaaaatcacacttcattttgacagaaagggtagaactttcttct
+<span class="pos">  2001</span>  ttacaactatccgagggtcgagggcgcccggcggctgtcactgcgctggggctggcgctgcaggagcagcggggtggccgtagggcgcagctgcaggggc
+<span class="pos">  2101</span>  gccggctcatgccagccgacgtggagtctgcctcaggtggaggaaccgctccgggggcagctgagcaacctgcctgcttcacagacctgtatcccat<span class="tso" title="TSO' (TSO), 2198-2222">gta</span>
+<span class="pos">  2201</span>  <span class="tso" title="TSO' (TSO), 2198-2222">ctctgcgttgataccactgctt</span><span class="adapter" title="C (adapter), 2223-2239">ACTCTGTCAGGTCCGAT</span>ct<span class="r1" title="R1 (Read1), 2242-2261">acacgacgctcttccgatct</span>tgctggcacgtgagttgccaggacattgtgcgacgaagc
+<span class="pos">  2301</span>  tgattttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt
+<span class="pos">  2401</span>  tttttttttttttacttttttttttttttttttttttttttttttttttttttttttttgatgttaatgactttactttgagatatgatggaaaaatatt
+<span class="pos">  2501</span>  acaggtacacatggaaaagacatgatcaccaagtgaaaacaatctaaccagaaagctttaacatctgtcagttaagctgaagctgaaattctgggagcat
+<span class="pos">  2601</span>  gacatgctgcagggccaaaaggaatggataattagtattcctctccttcttcctcaccctctccttcaacagaatccacaccaacctcctcataatcctt
+<span class="pos">  2701</span>  ctcaagggcagccatatcttcacgggcctctgaaaactcgccttcctccatcccctcacccacgtaccagtgaacaaaggcacgcttggcatacatcagg
+<span class="pos">  2801</span>  tcaaacttgtggtccaggcgagcccaggcctcagcaatggctgtggtgtcgctcagcatgcacacagctctctgtaccttggccaggtctccaccaggca
+<span class="pos">  2901</span>  ccacagtgggaggctggtagttgatgccaaccttgaagccagtggggcaccaaaccacaaactggatgctgcgcttggttttgatggtggcaatggcagc
+<span class="pos">  3001</span>  attgacatctttgggaaccacgtcaccacggtacaacaggcagcaagccatgtatttaccatggcgagggtcacatttcaccatctggttggctggctca
+<span class="pos">  3101</span>  aagcaagcattggtgatctctgctacagaaagctgttcatggtaggctttctcagcagagatgacaggggcatatgtggccagagggaagtggatgcggg
+<span class="pos">  3201</span>  ggtagggcaccaggttggtctgga</pre>
+<h2>TUBA1B: Second S-read: a fragment</h2><p class='note'>TUBA1B_cut_fragment BD144_ND zm=3346043 read positions 3964-4839</p><ul><li>TSO and Read1 positions listed below</li><li>the S-read skera writes after the cut and labels C to D: the last 876 bases of the cut molecule, without its Read1 end and cell label</li></ul>
+<pre><span class="pos">     1</span>  aacattcagggctccatcaaatctcagggaagcagtgatggaggacacaatctggctaataaggcggttaaggttagtgtaggttgggcgctcgatatcg
+<span class="pos">   101</span>  aggtttctacgacagatgtcatagatggcctcattgtctaccatgaaggcacaatcagagtgctccagggtggtgtgggtggtgaggatggagttgtagg
+<span class="pos">   201</span>  gctcaactacagctgtggaaacctggggtgccgggtaaatggagaactccagcttggatttcttgccataatcaactgagagacgttccatgagcaggga
+<span class="pos">   301</span>  ggtgaacccagaaccagttcccccaccaaagctgtggaaaaccaagaagccctgaagaccggtgcactggtcagccagcttgcgaattcggtccaacaca
+<span class="pos">   401</span>  aggtcaatgatctccttgccaatggtgtagtgccctcgggcatagttattggcagcatcttccttgcctgtgatgagctgctcagggtggaagagctggc
+<span class="pos">   501</span>  ggtaggtgccagtgcgaacttcatcaatgactgtgggttccaagtctacaaacacagcccggggcacgtgcttgccagcgcccgtctcactgaagaaggt
+<span class="pos">   601</span>  gttgaaggagtcatctcctcccccaatggtcttgtcacttggcatctggccatcgggctggatgccgtgttccaggcagtagagctcccagcaggcattg
+<span class="pos">   701</span>  ccaatctggacaccagcctggccaacgtggatggagatgcactcacgcatagtggctagggattaggaggcgaaggcgacaggagcagacaccgggtccc
+<span class="pos">   801</span>  ggttaccgtccccgacaagctaagagtcgaggtaagtaacgcactccccat<span class="tso" title="TSO' (TSO), 852-876">gtactctgcgttgataccactgctt</span></pre>
+<h2>TUBA1B: The same sequence in another slot: not cut</h2><p class='note'>TUBA1B_not_cut BD144_ND zm=1445240 read positions 7554-9372 of 11923 (adapter E to adapter F)</p><ul><li>UPPERCASE: adapters and the bases skera removes in other reads; TSO and Read1 positions listed below</li><li>the same transcript sequence, with ATTCTGTCAGGTC at 910-922, in the molecule between adapters E and F: skera does not cut and writes the molecule as one S-read, 18-1802</li></ul>
+<pre><span class="pos">     1</span>  <span class="adapter" title="E (adapter), 1-17">AACCGGACACACTTAGT</span>ct<span class="r1" title="R1 (Read1), 20-39">acacgacgctcttccgatct</span>gtggcattcctgtgagaacgctgtgacagttctcgacggagaggctttttttttttttttt
+<span class="pos">   101</span>  ttttttttaagacagggaatactttattcaaaacccatcacagaaatggacagcttgggtctgtaacaaagcattcatgttttagagcataggtcagtaa
+<span class="pos">   201</span>  ttgtatatgagagcatacactgctacatacaaattaactgatcagaccacaacttttcaatgtttaaaacagaataagcttccctgtaaaagcagcacct
+<span class="pos">   301</span>  ttgtgacgttttaactttagtattcctctccttcttcctcaccctctccttcaacagaatccacaccaacctcctcataatccttctcaagggcagccat
+<span class="pos">   401</span>  gtcctcacgggcctctgaaaactcaccttcctccatcccctccccaacgtaccagtgaacaaaggcacgtttggcatacatcaggtcaaacttgtggtcc
+<span class="pos">   501</span>  aggcgagcccaggcctcagcaatggctgtggtgttgctcagcatgcacacagctctctgtaccttggccaggtctccaccaggcaccacagtgggaggct
+<span class="pos">   601</span>  ggtagttgatgccaaccttgaagccagtggggcaccaatccacaaactggatggtacgcttggtcttgatggtggcaatggcagcattgacatctttggg
+<span class="pos">   701</span>  aaccacgtcaccacggtacaacaggcagcaagccatgtatttaccatggcgagggtcacatttcaccatctggttggctggctcaaagcaagcattggtg
+<span class="pos">   801</span>  atctctgctacagaaagctgttcatggtaggctttctcagcagagatgacaggggcatatgtggccagagggaagtggatgcggggatagggcaccaggt
+<span class="pos">   901</span>  tggtctgga<span class="false" title="same_bases (bases skera removes as an adapter at this transcript position), 910-922">ATTCTGTCAGGTC</span>aacattcagggctccatcaaatctcagggaagcagtgatggaggacacaatttgacctattaacctattcaggttagt
+<span class="pos">  1001</span>  ataggttggacgctcaatatcgaggtttctacgacagatgtcatagatggcctcattgtctaccatgaaggcacaatcagagtgctccagggtggtgtgg
+<span class="pos">  1101</span>  gtggtgaggatggagttgtagggctcaactacagctgtggaacctggggcgccgggtaaatagagaactccagcttggacttcttgccataatcaactga
+<span class="pos">  1201</span>  gagacgttccatgagcagggaggtgaacccagaaccagttcccccaccaaagctgtggaaaaccaagaagccctggagacccgtgcactggtcggccagc
+<span class="pos">  1301</span>  ttgcgaattcggtccaacacgaggtcaatgatctccttgccaatggtgtagtgccctcgggcatagttattggcagcatcttccttgcctgtgataagtt
+<span class="pos">  1401</span>  gctcagggtggaagagctggcggtaggtgccagtgcgaacttcatcaatgactgtgggttccaagtctacaaacactgcccggggcacatgcttgccagc
+<span class="pos">  1501</span>  ccccgtctcactgaagaaggtgttgaaggaatcatctcctcccccaatggtcttgtcacttggcatctggccatcgggctggatgccgtgttccaggcag
+<span class="pos">  1601</span>  tagagctcccagcaggcattgccaatctggacaccagcctggccaacgtggatggagatgcactcacgcatggttgctgcttcgcgactgccgagctgat
+<span class="pos">  1701</span>  ggcggagacgaagaggagaggttgttgcttcttacagcgcgactcttaggcggtcgatgtaagagaacctgccccat<span class="tso" title="TSO' (TSO), 1778-1802">gtactctgcgttgataccactgc</span>
+<span class="pos">  1801</span>  <span class="tso" title="TSO' (TSO), 1778-1802">tt</span><span class="adapter" title="F (adapter), 1803-1819">AGAGTCCAATTCGCAGT</span></pre>
+</main></body></html>

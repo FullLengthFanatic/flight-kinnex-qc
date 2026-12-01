@@ -23,7 +23,7 @@ GENERATED = ["README.md", "docs/concepts.md", "docs/data.md", "docs/manuscript_m
              "docs/skera_cutting_error.md", "docs/supplementary_methods.md"]
 README_HEADINGS = ["# flight-kinnex-qc", "## Kinnex arrays in brief", "## What we found", "## Check your own data", "## Reproduce the study", "## Documentation",
                    "## Citation", "## Licence"]
-SKERA_SECTIONS = ["What skera does", "How we found it", "How often", "What it costs", "What PacBio documents",
+SKERA_SECTIONS = ["What skera does", "How we found it", "The look-alike is transcript sequence", "How often", "What it costs", "What PacBio documents",
                   "How to check your data and recover the molecules"]
 CONCEPTS_SECTIONS = ["Kinnex 8-fold arrays", "What skera does", "How the study cuts reads", "How a TSO-TSO molecule makes a mirror array",
                      "What a false cut is", "Glossary"]
@@ -53,6 +53,8 @@ CONSTANTS = {
     "1,000", "0.99", "1.5", "80%", "20%", "12%", "99th", "3'", "5'",
     # the bound render.check_claims holds the Note's "under 1% of the mean partner" to
     "1%",
+    # the false-cut site tests: the length of an adapter, and the margin and shortest molecule of a control window
+    "17", "100", "300",
     # the pipeline's stage numbers
     "01", "02", "03", "04", "05", "06", "07",
     # versions of software and of this package

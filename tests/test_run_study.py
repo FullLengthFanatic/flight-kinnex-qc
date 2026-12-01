@@ -23,7 +23,7 @@ COLUMNS = ("sample", "cell", "depletion", "hifi_bam", "fail_bam", "segmented_bam
            "skera_report", "fltnc_bam")
 STAGES = ("pipeline/s01_extract_segments.py", "pipeline/s02_annotate_reads.py", "pipeline/s03_build_reads.py",
           "pipeline/s05_fate.py", "pipeline/s06_concatenation_bias.py", "pipeline/s07_depletion.py", "pipeline/gates.py",
-          "analyses/false_cuts_calibration.py", "analyses/false_cut_anatomy.py", "analyses/mirror_arms.py",
+          "analyses/false_cuts_calibration.py", "analyses/false_cut_sites.py", "analyses/false_cut_anatomy.py", "analyses/mirror_arms.py",
           "analyses/molecule_budget.py", "analyses/downstream_test.py", "analyses/discordant_reads.py",
           "analyses/chain_benchmark.py", "analyses/skera_whole_cell.py", "calibration/build_calibration_set.py",
           "calibration/skera_split.py", "calibration/head_version_check.py", "calibration/tso_end_validation.py",
@@ -131,6 +131,9 @@ def phase4_calls(st: Study, run_dir: Path, argentag: Path | None = None, report:
         c("calibration/skera_split.py", "--calibration-dir", str(cal), "--out", str(cal), "--skera-env", "sk120"),
         c("analyses/false_cuts_calibration.py", "--truth", str(truth), "--hifi", f"{cal}/nd_first200k.hifi.nomod.bam",
           "--out", f"{a}/skera_false_cuts"),
+        c("analyses/false_cut_sites.py", "--truth", str(truth), "--hifi", f"{cal}/nd_first200k.hifi.nomod.bam",
+          "--found-adapters", f"{cal}/nd_first200k.skera120.found_adapters.csv.gz", "--ref", "/ref/genome.fa", "--minimap2", "",
+          "--threads", "3", "--processes", "2", "--out", f"{a}/false_cut_sites"),
         *[c("analyses/false_cut_anatomy.py", "--sample-dir", str(run_dir / s), "--label", s, "--out", f"{a}/false_cut_anatomy")
           for s in SAMPLES],
         c("analyses/mirror_arms.py", "--truth", str(nd), "--segments", f"{nd}/segments.parquet", "--baseline-fraction", "0.01",
@@ -188,6 +191,16 @@ def test_whole_run_calls_every_step_in_order_with_its_arguments(study):
     check_full_run(study, study.calls(), study.out)
     assert "ArgenTag skipped: argentag_dir is not set" in r.stdout
     assert "report_compute skipped" in r.stdout and "report_render skipped" in r.stdout
+
+
+def test_false_cut_sites_gets_the_annotation_the_config_names(tmp_path):
+    """annotation_gtf is optional: without it false_cut_sites runs without --gtf (the whole run above), with it the step
+    ends in --gtf <file>."""
+    st = Study(tmp_path, extra='annotation_gtf = "/ref/genes.gtf"\n')
+    r = st.run()
+    assert r.returncode == 0, r.stderr
+    call = next(x for x in st.calls() if x.startswith("analyses/false_cut_sites.py "))
+    assert call.endswith(f"--out {st.out}/analyses/false_cut_sites --gtf /ref/genes.gtf")
 
 
 def test_hash_fraction_argentag_and_report_steps(tmp_path):

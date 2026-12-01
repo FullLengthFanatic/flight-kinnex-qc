@@ -10,3 +10,5 @@ reference_fasta = "<reference>"
 argentag_dir = "<argentag>"
 skera120_env = "kinnex-qc-skera120"
 samtools_env = "kinnex-qc-samtools113"
+# optional: an annotation GTF, for the gene names in study/analyses/false_cut_sites.py (set it in study.local.toml)
+# annotation_gtf = "<annotation>"

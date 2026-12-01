@@ -5,7 +5,7 @@ skera, PacBio's tool for splitting Kinnex HiFi reads into molecules, sometimes s
 
 ## What skera does
 
-Observed on the three BD144 libraries (skera 26.1.0, the version that wrote our S-reads). In a complete array, skera sometimes passes over a real adapter and cuts instead at a sequence that resembles it inside the next molecule. Most often the skipped adapter is D (75% of the skipped adapters we find in ND). In 99% of those false cuts skera labels the cut with the letter of the adapter it skipped: when it skips the real D, for example, it labels the false cut D, and the real D gets no label. The S-read labels therefore still run from A to Q in order, and skera passes the read. The cut lies a median 891 bp further along the read than the skipped adapter. On the calibration set (below), the sequence at 72% of false cuts is closest to D, 3 to 5 edits from it.
+Observed on the three BD144 libraries (skera 26.1.0, the version that wrote our S-reads). In a complete array, skera sometimes passes over a real adapter and cuts instead at a sequence that resembles it inside the next molecule. Most often the skipped adapter is D (75% of the skipped adapters we find in ND). In 99% of those false cuts skera labels the cut with the letter of the adapter it skipped: when it skips the real D, for example, it labels the false cut D, and the real D gets no label. The S-read labels therefore still run from A to Q in order, and skera passes the read. The cut lies a median 891 bp further along the read than the skipped adapter. On the calibration set (below), the sequence at 72% of false cuts is closest to D, 3 to 5 edits from it. The look-alike is part of the transcript, not an adapter left inside the cDNA (third section).
 
 Two S-reads come out wrong. The one before the false cut is a chimera: a whole molecule, then the real adapter skera did not cut at, then the first part of the cut molecule. The one after it is a fragment, the rest of the cut molecule. On reads whose adapters run A to Q the fragment keeps the TSO end; on reads from the other strand (adapters Q to A, so the read covers the array's reverse complement) it keeps the Read1 end, with the cell label. The chimera's other end sits at a real adapter in 98% of false cuts.
 
@@ -31,6 +31,35 @@ The study does not use skera's cuts. It searches every HiFi read for the nine Ki
 For every false cut in complete arrays that skera passes we then looked up the molecule of ours that holds the cut, the adapter of ours left inside the neighbouring S-read (the one skera skipped), the end classes of the two S-reads, and whether lima, isoseq refine and mapping keep them (`study/analyses/false_cut_anatomy.py`).
 
 On the calibration set, the first 200,000 HiFi reads of ND with their skera 26.1.0 S-reads, we aligned the sequence at each false cut to every Kinnex adapter (`study/analyses/false_cuts_calibration.py`). At 72% of false cuts it differs from D, its closest adapter, by 3 to 5 edits (an edit is one substituted, inserted or deleted base). Only 2.5% are within 2 edits of any adapter, the most our search accepts. A CTCCTCC repeat sequence appears within 10 bp of 28% of the false-cut sites, so the look-alike sequences are not one fixed motif. The adapters skera skips match well: 99.9% of them are within 1 edit of the adapter and next to a TSO or Read1.
+
+## The look-alike is transcript sequence
+
+A false cut could have two causes. skera may cut at a stretch of cDNA that resembles an adapter, or the library preparation may have put a real adapter inside a molecule. Four tests on the calibration set point to the first (`study/analyses/false_cut_sites.py`; its tables are in `docs/false_cut_sites/`). They cover the 15,290 false cuts that lie inside one molecule of ours, in the 169,259 reads of the set that skera passes. All four are observations on these reads.
+
+**skera's own list of adapters.** skera 1.2.0, run by us on the same reads, writes every adapter it finds to `found_adapters.csv.gz`. That list holds an adapter at 15,290 of the 15,290 false cuts of skera 26.1.0, with the coordinates of the cut in 15,290 and with its letter in 15,290. For 15,178 of the false cuts our segmentation finds the real adapter of that letter at an end of the cut molecule, 14,705 times as an exact match. The list holds 0 of those real adapters. Both versions call the adapter at the look-alike and not at the real adapter before it.
+
+**The genome.** Each cut molecule, from our adapter on one side to our adapter on the other, was mapped to GRCh38 with minimap2 2.30 (`-ax splice:hq`). At 97.4% of the false cuts one alignment runs through the bases skera removed and 10 bases on either side, and the removed bases equal the reference, with one mismatch allowed. Random windows of 17 bases in molecules without a false cut pass the same test in 93.7% of cases. An adapter added during library preparation would not align to the genome.
+
+**The bases skera removes.** The Kinnex adapters are 17 bases long (Q: 14). At 67% of the false cuts skera removes 13 bases, and 10,255 of these 10,255 stretches are one edit away from a part of the adapter skera names. Only 282 false cuts remove 17 bases.
+
+**The same positions, again and again.** The 14,892 false cuts that pass the genome test fall on 2,213 genomic positions, and 72% of them on the 290 positions with at least 10 cuts each. The positions with most cuts:
+
+| Gene | Position (GRCh38) | Letter | Bases skera removes | False cuts | Copies cut in the molecule after the real adapter | Copies cut in other slots |
+| --- | --- | --- | --- | --- | --- | --- |
+| PPIF | chr10:79347666 | D | `CCGGAGGAGGAGG` | 465 | 456 of 456 | 0 of 2,624 |
+| TUBA1B | chr12:49128550 | C | `ATTCTGTCAGGTC` | 430 | 467 of 467 | 1 of 2,761 |
+| RPS17 | chr15:82538911 | D | `CTGCAGGAGGAGG` | 398 | 382 of 383 | 0 of 1,979 |
+| UBB | chr17:16382404 | D | `TCTGGAGGTGGAG` | 229 | 224 of 225 | 0 of 1,282 |
+| HNRNPA2B1 | chr7:26193656 | D | `TCCTCCTCCATAA` | 198 | 189 of 191 | 0 of 1,129 |
+| CHD2 | chr15:92979166 | D | `ATCTCCTCCTCCACA` | 169 | 157 of 157 | 0 of 955 |
+| BEX3 | chrX:103377037 | E | `CGGAGACACTTAG` | 158 | 154 of 154 | 1 of 886 |
+| FBL | chr19:39840623 | D | `TCCTCCTCCTCCAC` | 156 | 133 of 133 | 0 of 758 |
+
+For each of the 290 positions we took the sequence of one read at the cut, the removed bases with 14 bases on either side, and searched every read skera passes for it, by exact match on both strands. That gave 85,354 copies. skera cut 97.8% of the 11,009 copies that lie in the molecule after the real adapter of the same letter (after it in read direction), 0.57% of the 10,626 copies in the molecule before that adapter and 0.06% of the 63,719 copies in any other slot. One cDNA sequence is cut in one slot of the array and left whole in the others.
+
+`examples/false_cut_sites.fasta` shows two of these positions in real reads (coloured view: `examples/false_cut_sites.html`). For each there is the stretch of a read where skera cuts, the two S-reads it writes from that stretch (a chimera and a fragment), and a read in which the same sequence sits in another slot and is written whole.
+
+The tests do not show why skera takes the shorter match over the complete adapter that lies just before it. The documentation does not say how adapters are matched (below), and we have not seen skera's code.
 
 ## How often
 
@@ -89,6 +118,8 @@ skera 1.2.0 (bioconda pbskera 1.2.0) lists these options in `skera split --help`
 ```
 
 What these pages do not say (read on 2026-11-05): how many mismatches or edits skera accepts when it matches an adapter, whether it looks at the sequence around a match, or what it does with mirror arrays. The changelog (https://skera.how/changelog.html) has no entry about adapter matching and none for 26.1.0; its latest entry, 26.2.0, adds a "minimum segmented read length filter". We do not have skera 26.1.0 itself; our S-reads came from it as delivered with the data.
+
+Read again on 2026-12-01: the pages say the same. On that day we also searched the issues of PacBio's public GitHub repositories for skera and read their titles. None describes a cut inside a cDNA, and we know of no publication that does.
 
 ## How to check your data and recover the molecules
 

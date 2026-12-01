@@ -1,0 +1,12 @@
+test	count	of	share
+1 skera's list: an adapter at the false cut	15290	15290	1.0
+1 skera's list: that adapter has the letter of the delivered S-reads	15290	15290	1.0
+1 skera's list: the real adapter of that letter at an end of the cut molecule is listed	0	15178	0.0
+2 genome: the removed bases lie inside one alignment and match the reference	14892	15290	0.9739699149771093
+2 genome: the same for control windows	14326	15290	0.9369522563767169
+3 removed bases: 13 bases, the most common number	10255	15290	0.6706998037933289
+3 removed bases: of those, one edit from a part of the named adapter	10255	10255	1.0
+4 recurrence: templated cuts at a position with at least 10 cuts	10650	14892	0.7151490733279613
+4 recurrence: copies cut, in the molecule after the real adapter	10767	11009	0.978017985284767
+4 recurrence: copies cut, in the molecule before the real adapter	61	10626	0.005740636175418784
+4 recurrence: copies cut, in another slot	40	63719	0.0006277562422511339

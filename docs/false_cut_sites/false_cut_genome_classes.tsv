@@ -1,0 +1,7 @@
+class	false_cuts	controls
+templated	12958	11993
+templated, exon junction in the window	1934	2333
+covered, 2 or more bases differ from the reference	1	10
+alignment ends at the site	288	570
+site outside the alignment	107	262
+unmapped	2	122

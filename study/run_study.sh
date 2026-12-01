@@ -33,8 +33,8 @@
 #             sample and all), then run; for example --from s06, --from gate_lima, --from mirror_arms
 #   --fresh   trash every .ok marker of the out root, then run
 # From the config: fraction, fail_subsample, processes (per sample), threads (lima, isoseq refine and the downstream
-# test), pbtools_env, samples, out_root, argentag_dir, reference_fasta, skera120_env, samtools_env, samtools and
-# minimap2. POLARS_MAX_THREADS defaults to processes; s06 gets --mem-budget-gb MEM_BUDGET_GB when it is set in the
+# test), pbtools_env, samples, out_root, argentag_dir, reference_fasta, skera120_env, samtools_env, samtools,
+# minimap2 and annotation_gtf (optional: the gene names of false_cut_sites). POLARS_MAX_THREADS defaults to processes; s06 gets --mem-budget-gb MEM_BUDGET_GB when it is set in the
 # environment, else floor(0.8 x MemAvailable GiB), read when phase 2 starts. RUN_STUDY_SCRIPTS (for the tests) replaces
 # the study folder the step scripts are taken from.
 set -euo pipefail
@@ -74,7 +74,7 @@ out_root = sys.argv[2] or config["out_root"]
 if out_root.startswith("<"):
     sys.exit(f"run_study.sh: no out root: give --out or set out_root in the .local.toml beside {sys.argv[1]}")
 keys = ("fraction", "fail_subsample", "processes", "threads", "pbtools_env", "samples", "argentag_dir", "reference_fasta",
-        "skera120_env", "samtools_env", "samtools", "minimap2")
+        "skera120_env", "samtools_env", "samtools", "minimap2", "annotation_gtf")
 values = {k: config.get(k, "") for k in keys}
 values["out_root"] = out_root
 values["fraction_tag"] = f"{config['fraction']:g}"
@@ -97,7 +97,7 @@ PHASE1=(s01_extract_segments s02_annotate_reads s03_build_reads s04_lima_refine 
 PHASE2=(s06_concatenation_bias s07_depletion)
 PHASE3=(s06_concatenation_bias s07_depletion)
 CALIBRATION=(build_calibration_set skera_split)
-ANALYSES=(false_cuts_calibration "${SAMPLES[@]/#/false_cut_anatomy.}"
+ANALYSES=(false_cuts_calibration false_cut_sites "${SAMPLES[@]/#/false_cut_anatomy.}"
           mirror_arms.nd_hash_skera26 mirror_arms.nd_cal_skera26 mirror_arms.nd_cal_skera12 "${SAMPLES[@]/#/molecule_budget.}"
           downstream_test discordant_reads chain_benchmark skera_whole_cell head_version_check tso_end_validation)
 ARGENTAG=(sread_coords annotate_non_passing full_read_view independent_scan)
@@ -118,7 +118,7 @@ export OUT_ROOT=${C[out_root]} RUN_DIR=${C[run_dir]} FRACTION=${C[fraction]} FRA
   FAIL_SUBSAMPLE=${C[fail_subsample]} \
   PROCESSES=${C[processes]} THREADS=${C[threads]} PBTOOLS_ENV=${C[pbtools_env]} SAMPLES_TSV=${C[samples]} \
   ARGENTAG_DIR=${C[argentag_dir]} REFERENCE=${C[reference_fasta]} SKERA120_ENV=${C[skera120_env]} \
-  SAMTOOLS_ENV=${C[samtools_env]} SAMTOOLS=${C[samtools]} MINIMAP2=${C[minimap2]}
+  SAMTOOLS_ENV=${C[samtools_env]} SAMTOOLS=${C[samtools]} MINIMAP2=${C[minimap2]} ANNOTATION=${C[annotation_gtf]}
 export CAL=$OUT_ROOT/calibration ARGENTAG_OUT=$OUT_ROOT/argentag LOGS=$OUT_ROOT/logs
 export POLARS_MAX_THREADS=${POLARS_MAX_THREADS:-$PROCESSES}
 
@@ -154,6 +154,11 @@ step_cmd() {   # step_cmd <sample|all> <step>: the command of one step, into the
       CMD=("$PY" "$SCRIPTS/calibration/$st.py" --calibration-dir "$CAL" --out "$CAL") ;;
     false_cuts_calibration)
       CMD=("$PY" "$SCRIPTS/analyses/$st.py" --truth "$truth" --hifi "$CAL/nd_first200k.hifi.nomod.bam" --out "$a/skera_false_cuts") ;;
+    false_cut_sites)
+      CMD=("$PY" "$SCRIPTS/analyses/$st.py" --truth "$truth" --hifi "$CAL/nd_first200k.hifi.nomod.bam"
+           --found-adapters "$CAL/nd_first200k.skera120.found_adapters.csv.gz" --ref "$REFERENCE" --minimap2 "$MINIMAP2"
+           --threads "$THREADS" --processes "$PROCESSES" --out "$a/false_cut_sites")
+      if [[ -n $ANNOTATION ]]; then CMD+=(--gtf "$ANNOTATION"); fi ;;
     false_cut_anatomy.*|molecule_budget.*)
       CMD=("$PY" "$SCRIPTS/analyses/${st%%.*}.py" --sample-dir "$RUN_DIR/${st#*.}" --label "${st#*.}" --out "$a/${st%%.*}") ;;
     mirror_arms.nd_hash_skera26)

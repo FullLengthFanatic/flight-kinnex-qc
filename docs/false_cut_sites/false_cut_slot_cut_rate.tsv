@@ -1,0 +1,7 @@
+slot	direction	copies	cut	share_cut
+another slot	opposite direction	18523	17	0.0009177778977487449
+another slot	same direction as the adapters	45196	23	0.000508894592441809
+molecule after the real adapter	opposite direction	3119	3041	0.9749919846104521
+molecule after the real adapter	same direction as the adapters	7890	7726	0.979214195183777
+molecule before the real adapter	opposite direction	3143	19	0.006045179764556157
+molecule before the real adapter	same direction as the adapters	7483	42	0.005612722170252572

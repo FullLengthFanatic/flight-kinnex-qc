@@ -138,7 +138,9 @@ Each false cut therefore costs two molecules in the standard workflow: the cut o
 inserted or deleted base); only 2.5% are within 2 edits of any adapter, the most our search accepts. A
 <span class="mono">CTCCTCC</span> repeat sequence appears within 10 bp of 28% of the false-cut sites, so the look-alike sequences are not one fixed motif. skera does not
 document how many edits it accepts. The adapter it skips is a good match: 99.9% of them are within 1 edit of
-the adapter and next to a TSO or Read1.</p>
+the adapter and next to a TSO or Read1. The look-alike sequences are part of the transcripts and not adapters left inside the cDNA: the cut molecules map to the genome
+across the cut, the same transcript positions are cut in read after read when they lie in the molecule after the matching adapter, and skera's own list of found adapters
+names an adapter there and none at the real adapter before it (study/analyses/false_cut_sites.py; the numbers are in docs/skera_cutting_error.md of the repository).</p>
 <p>Both tools search for the same nine adapter sequences; they differ in what they accept as an adapter (Supplementary Table 2). Ours keeps an adapter hit only next to a TSO or
 Read1, and so rejects the look-alikes inside cDNA: every real adapter lies between two molecules (or at an end of the array), so it sits next to a molecule end. It has the opposite, smaller weakness: it misses an adapter that skera finds in
 0.15% to 0.18% of the reads skera passes, mostly the A or Q at the end of a read, and skera's S-reads in those reads pass lima 91.9% to 93.3%
@@ -337,7 +339,10 @@ number of sampled HiFi reads over skera's whole-cell count. Fail reads were inde
 through lima and refine) use the first 200,000 ND HiFi reads, with base-modification tags removed because skera 1.2.0 fails on them. These reads were annotated with stage 02
 of the pipeline and matched by ZMW to the S-reads skera 26.1.0 delivered and to skera's verdict (study/calibration/build_calibration_set.py). They are not a random sample of the
 cell and serve only for comparisons within the same reads. At each skera cut with no adapter of ours within 5 bp, the gap between the two S-reads plus 5 bp on each side was
-aligned to every Kinnex adapter on both strands (edlib, infix mode) and the smallest edit distance kept (study/analyses/false_cuts_calibration.py).</p>
+aligned to every Kinnex adapter on both strands (edlib, infix mode) and the smallest edit distance kept (study/analyses/false_cuts_calibration.py). Whether the
+sequence at a false cut is part of the cDNA was tested on the same reads: the cut molecules were mapped to the genome, the cuts were counted per transcript position
+and the copies of each position per slot of the array, and the cuts were compared with the list of adapters that skera itself reports
+(study/analyses/false_cut_sites.py; methods in docs/supplementary_methods.md of the repository).</p>
 <p><b>Segmentation.</b> Every HiFi read was searched for the nine Kinnex adapters (A to H, Q; up to 2 edits), the TSO core <span class="mono">AAGCAGTGGTATCAACGCAGAGTAC</span> (up to 3 edits) and the Read1 primer
 <span class="mono">ACACGACGCTCTTCCGATCT</span> (up to 3 edits) on both strands with edlib. An adapter hit was kept only within 4 bp of a TSO or Read1 hit. Reads were cut at adapters into molecules,
 and each molecule was classed by the primers in its first and last 150 bp: proper (TSO at one end, Read1 at the other, opposite strands), TSO-TSO, R1-R1, TSO only, R1 only, or none; a TSO or Read1 inside a molecule
@@ -384,7 +389,7 @@ and the residual D interval leaves out the uncertainty of the M_T fit.</p>
 <p>The flight-kinnex-qc repository holds everything needed to reproduce this Note: <span class="mono">src/kinnex_qc</span> (the package kinnex-qc 1.0.0:
 the adapter and primer search, the chain classes and the S-read checks; it also provides the <span class="mono">kinnex-qc</span> command for other datasets),
 <span class="mono">study/pipeline</span> (the analysis pipeline and its validation gates), <span class="mono">study/analyses</span> (the classification benchmark, the discordant-read
-sample, the false-cut measurement and anatomy, the mirror-arm measurement, the molecule budget and the downstream test), <span class="mono">study/argentag</span> (ArgenTag S-read
+sample, the false-cut measurement, anatomy and site tests, the mirror-arm measurement, the molecule budget and the downstream test), <span class="mono">study/argentag</span> (ArgenTag S-read
 extraction, parent-read annotation and the independent scan), <span class="mono">study/calibration</span> (the calibration set, and the skera version and TSO-end checks on it)
 and <span class="mono">study/report</span> (computes every number and figure in this Note from the run's outputs and builds this page). <span class="mono">study/run_study.sh</span>
 runs the steps in order. The run behind this Note was made at 7d419a4 and c3f47fb, as its step markers record; its numbers were computed at ff8111b.

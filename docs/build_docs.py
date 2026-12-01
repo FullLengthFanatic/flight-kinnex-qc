@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Build README.md and docs/*.md from their sources README.md.in and docs/*.md.in. Every number comes from numbers.json,
 printed by the Supplementary Note's own formatter (study/report/render.py): {key|format} prints a value, {lo..hi|format} a
-range, with the formats the Note uses, so the docs and the Note print each value alike. Two slots take their numbers from
-other outputs of the same run:
+range, with the formats the Note uses, so the docs and the Note print each value alike. The numbers of the false-cut site
+tests (study/analyses/false_cut_sites.py), which the Note does not print, come from the tracked copy of that analysis'
+summary, docs/false_cut_sites/false_cut_sites_summary.json, under keys that start with sites_. Three slots take their
+numbers from other outputs of the same run:
   <!--table false_cuts_by_library-->  skera's false cuts per library, from tables/fig1_skera_false_cut_anatomy.tsv
                                        (numbers.json holds most of these values only as the range over the libraries)
+  <!--table false_cut_positions-->    the transcript positions with most false cuts, from
+                                       docs/false_cut_sites/false_cut_positions.tsv
   <!--excerpt skera_false_cut-->       ten lines of examples/example_reads.fasta, record skera_false_cut
 The claims the Note pins to the data (render.check_claims) are checked first; build stops on one that no longer holds.
 The docs are built from the Note of the full study rerun, report/numbers.json and report/tables/ (the defaults), which
@@ -27,6 +31,8 @@ from render import FORMATS, check_claims, fill  # noqa: E402
 NUMBERS = REPO / "report" / "numbers.json"
 TABLES = REPO / "report" / "tables"
 FASTA = REPO / "examples" / "example_reads.fasta"
+SITES = REPO / "docs" / "false_cut_sites"
+POSITIONS_SHOWN = 8
 LIBRARIES = ("ND", "HM", "kin")
 # The rows of the false-cut table: column of fig1_skera_false_cut_anatomy.tsv, label, format. "Those" are the false cuts
 # whose skipped adapter is found, the base of false_cut_anatomy.py's missed_is_D, missed_same_letter_as_skera_call and fates.
@@ -52,6 +58,23 @@ def false_cut_table(tables: Path) -> str:
     rows = {r["library"]: r for r in t.iter_rows(named=True)}
     out = ["| | " + " | ".join(LIBRARIES) + " |", "| --- |" + " --- |" * len(LIBRARIES)]
     out += [f"| {label} | " + " | ".join(FORMATS[f](rows[lib][col]) for lib in LIBRARIES) + " |" for col, label, f in FALSE_CUT_ROWS]
+    return "\n".join(out)
+
+
+def site_numbers(sites: Path = SITES) -> dict:
+    """The counts and shares of the false-cut site tests, each key led by sites_."""
+    summary = json.loads((sites / "false_cut_sites_summary.json").read_text())
+    return {f"sites_{k}": v for k, v in summary.items() if not isinstance(v, dict)}
+
+
+def positions_table(sites: Path = SITES) -> str:
+    """The POSITIONS_SHOWN positions with most false cuts: gene, position, the letter skera gives the cut, the bases it
+    removes, the false cuts there, and the copies it cuts in the molecule after the real adapter and in other slots."""
+    t = pl.read_csv(sites / "false_cut_positions.tsv", separator="\t").head(POSITIONS_SHOWN)
+    out = ["| Gene | Position (GRCh38) | Letter | Bases skera removes | False cuts | Copies cut in the molecule after the real adapter | Copies cut in other slots |",
+           "| --- | --- | --- | --- | --- | --- | --- |"]
+    out += [f"| {r['gene']} | {r['position']} | {r['letter']} | `{r['removed']}` | {r['false_cuts']:,} | {r['cut_after']:,} of {r['copies_after']:,} | "
+            f"{r['cut_other']:,} of {r['copies_other']:,} |" for r in t.iter_rows(named=True)]
     return "\n".join(out)
 
 
@@ -86,7 +109,8 @@ def build(numbers_path: Path, tables: Path) -> dict[Path, str]:
     """The generated files, path -> text, from the .md.in sources with numbers.json at numbers_path and the tables in tables."""
     numbers = json.loads(numbers_path.read_text())
     check_claims(tables, numbers)
-    slots = {"<!--table false_cuts_by_library-->": false_cut_table(tables),
+    numbers |= site_numbers()
+    slots = {"<!--table false_cuts_by_library-->": false_cut_table(tables), "<!--table false_cut_positions-->": positions_table(),
              "<!--excerpt skera_false_cut-->": f"```text\n{excerpt(FASTA)}\n```"}
     out = {}
     for source in [REPO / "README.md.in", *sorted((REPO / "docs").glob("*.md.in"))]:
