@@ -57,7 +57,57 @@ A false cut could have two causes. skera may cut at a stretch of cDNA that resem
 
 For each of the 290 positions we took the sequence of one read at the cut, the removed bases with 14 bases on either side, and searched every read skera passes for it, by exact match on both strands. That gave 85,354 copies. skera cut 97.8% of the 11,009 copies that lie in the molecule after the real adapter of the same letter (after it in read direction), 0.57% of the 10,626 copies in the molecule before that adapter and 0.06% of the 63,719 copies in any other slot. One cDNA sequence is cut in one slot of the array and left whole in the others.
 
-`examples/false_cut_sites.fasta` shows two of these positions in real reads (coloured view: `examples/false_cut_sites.html`). For each there is the stretch of a read where skera cuts, the two S-reads it writes from that stretch (a chimera and a fragment), and a read in which the same sequence sits in another slot and is written whole.
+Two of these positions in real reads follow, each as a drawing and as lines of `examples/false_cut_sites.fasta`, which holds the whole records (coloured view: `examples/false_cut_sites.html`). The drawing shows the read where skera cuts with the two S-reads it writes from it, a chimera and a fragment, and a read in which the same sequence sits in another slot and is written whole. In the text under each drawing, uppercase marks the adapters and the bases skera removes, and positions count on the stretch of the read that the record shows.
+
+**PPIF, chr10:79347666.**
+
+![PPIF: the read skera cuts, the S-reads it writes, and the same sequence left whole in another read](../examples/false_cut_sites_PPIF.svg)
+
+```text
+bases skera removes               CCGGAGGAGGAGG
+                                  | |||||||||||
+adapter D, reverse complement  ATTCTGGAGGAGGAGGT
+
+>PPIF_cut BD144_ND zm=3736937 read positions 2787-6818 of 15755 (adapter C to adapter E)
+   1 ACTCTGTCAGGTCCGATctacacgacgctcttccgatctagttatcaccgtgattctccttagacatgctagcgacgatccaattttttttttttttttt
+     ^^^^^^^^^^^^^^^^^ C 1-17: adapter C
+...
+2201 ctccgccgctccgagctctcccatgtactctgcgttgataccactgcttACCTCCTCCTCCAGAATctacacgacgctcttccgatctgtggaatcgacg
+                                                      ^^^^^^^^^^^^^^^^^ D(real) 2250-2266: the real adapter D, where skera does not cut
+...
+3701 ctgccttcagctccagcaccacgcggccgagcggcttcccgttggcgtccacgtccaggtacacgagcgggttcCCGGAGGAGGAGGaagaggacgggtc
+                                                                               ^^^^^^^^^^^^^ removed 3775-3787: the bases skera removes and labels D
+
+>PPIF_not_cut BD144_ND zm=1836688 read positions 2-1727 of 13288 (adapter A to adapter B)
+...
+1401 ctgccttcagctccagcaccacgcggccgagcggcttcccgttggcgtccacgtccaggtacacgagcgggttcCCGGAGGAGGAGGaagaggacgggtc
+                                                                               ^^^^^^^^^^^^^ same_bases 1475-1487: the same bases in another slot, not cut
+```
+
+**TUBA1B, chr12:49128550.**
+
+![TUBA1B: the read skera cuts, the S-reads it writes, and the same sequence left whole in another read](../examples/false_cut_sites_TUBA1B.svg)
+
+```text
+bases skera removes  ATTCTGTCAGGTC
+                     | |||||||||||
+adapter C            ACTCTGTCAGGTCCGAT
+
+>TUBA1B_cut BD144_ND zm=3346043 read positions 710-4856 of 13049 (adapter B to adapter D)
+   1 ACTTGTAAGCTGTCTATctacacgacgctcttccgatcttctcgttctgtgaatcgcgtcggacagcgtgttagcccgtggatttttttttttttttttt
+     ^^^^^^^^^^^^^^^^^ B 1-17: adapter B
+...
+2201 gacctgtatcccatgtactctgcgttgataccactgcttACTCTGTCAGGTCCGATctacacgacgctcttccgatcttgctggcacgtgagttgccagg
+                                            ^^^^^^^^^^^^^^^^^ C(real) 2240-2256: the real adapter C, where skera does not cut
+...
+3201 agggaagtggatgcgggggtagggcaccaggttggtctggaATTCTGTCAGGTCaacattcagggctccatcaaatctcagggaagcagtgatggaggac
+                                              ^^^^^^^^^^^^^ removed 3242-3254: the bases skera removes and labels C
+
+>TUBA1B_not_cut BD144_ND zm=1445240 read positions 7554-9372 of 11923 (adapter E to adapter F)
+...
+ 901 tggtctggaATTCTGTCAGGTCaacattcagggctccatcaaatctcagggaagcagtgatggaggacacaatttgacctattaacctattcaggttagt
+              ^^^^^^^^^^^^^ same_bases 910-922: the same bases in another slot, not cut
+```
 
 The tests do not show why skera takes the shorter match over the complete adapter that lies just before it. The documentation does not say how adapters are matched (below), and we have not seen skera's code.
 

@@ -166,5 +166,7 @@ def test_calibration_set_equals_the_tracked_tables(local, tmp_path):
     if gtf:                                                      # the examples are named by gene
         run_script(REPO / "examples" / "make_false_cut_examples.py", "--sites-dir", str(tmp_path / "out"), "--calibration-dir", str(cal),
                    "--out", str(tmp_path / "examples"))
-        for name in ("false_cut_sites.fasta", "false_cut_sites.html"):
+        tracked = sorted(p.name for p in (REPO / "examples").glob("false_cut_sites*"))
+        assert sorted(p.name for p in (tmp_path / "examples").iterdir()) == tracked
+        for name in tracked:
             assert (tmp_path / "examples" / name).read_bytes() == (REPO / "examples" / name).read_bytes(), name

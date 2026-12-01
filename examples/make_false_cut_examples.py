@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""What skera writes when it cuts at a look-alike sequence: real reads of BD144_ND, as a FASTA file and a colour view
-(false_cut_sites.fasta and false_cut_sites.html, in --out).
+"""What skera writes when it cuts at a look-alike sequence: real reads of BD144_ND, as a FASTA file, a colour view and
+one drawing per position (false_cut_sites.fasta, false_cut_sites.html and false_cut_sites_<name>.svg, in --out).
 
 For two transcript positions that skera cuts again and again (the position with most false cuts among those skera
 labels with the commonest letter, and the same for the second commonest letter; study/analyses/false_cut_sites.py),
@@ -21,12 +21,15 @@ exactly. The uncut read is the one with the lowest ZMW number among reads that r
 the sequence in a proper molecule of another slot that one S-read covers from adapter to adapter.
 In the FASTA, UPPERCASE marks the adapters and the bases skera removes (in the uncut read: the same bases, kept). TSO
 and Read1 are listed in the header. Header coordinates are 1-based, inclusive, on the shown sequence.
+The drawing shows both reads to one scale, with the S-reads skera writes under each, and the sequence at the real
+adapter, at the cut and at the uncut copy; docs/skera_cutting_error.md shows it.
 Usage: examples/make_false_cut_examples.py --sites-dir DIR [--calibration-dir DIR] [--out DIR]
 --sites-dir is the output folder of study/analyses/false_cut_sites.py (its work/ folder holds the per-read tables);
 --calibration-dir defaults to calibration_dir of study/study.toml and study.local.toml; --out defaults to this folder.
 """
 import argparse
 import sys
+from html import escape
 from pathlib import Path
 
 import polars as pl
@@ -58,12 +61,94 @@ skera cuts there, the two S-reads it writes from that read, and a read in which 
 Positions are 1-based on the shown sequence; hover over a coloured stretch for its name and coordinates. The same records are in false_cut_sites.fasta.</p>
 <p class="key"><span class="adapter">adapter</span><span class="tso">TSO</span><span class="r1">Read1</span><span class="false">bases skera removes</span>
 <span style="padding:0">lowercase: cDNA</span></p>"""
+INK, MUTED, FILL = "#1B1F24", "#5B636E", {"adapter": "#1B1F24", "tso": "#9CC3E6", "r1": "#F4D2DF", "false": "#F6C445", "molecule": "#DDE2E7"}
+WIDTH, MARGIN, CHAR, SEQ_FLANK = 980, 20, 7.4, 40
 TITLE = {"cut": "skera cuts inside the second molecule", "cut_chimera": "First S-read: a chimera", "cut_fragment": "Second S-read: a fragment",
          "not_cut": "The same sequence in another slot: not cut"}
 
 
 def kind(name: str) -> str:
     return {"TSO": "tso", "R1": "r1", "removed": "false", "same_bases": "false"}.get(name.rstrip("'"), "adapter")
+
+
+def text(x: float, y: float, s: str, size: int = 12, fill: str = INK, weight: str = "normal", anchor: str = "start") -> str:
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="Helvetica, Arial, sans-serif" font-size="{size}" font-weight="{weight}" fill="{fill}" '
+            f'text-anchor="{anchor}">{escape(s)}</text>')
+
+
+def track(y: float, lo: int, scale: float, marks: list[tuple[str, int, int, str]], molecules: list[tuple[int, int]],
+          sreads: list[tuple[int, int, str]], site: tuple[int, int, str]) -> list[str]:
+    """One stretch of a read drawn to scale: molecules as grey bars, Read1 and TSO at their ends, adapters as black blocks
+    with their names above, the site as a yellow block with its label, and under them the S-reads skera writes."""
+    def x(pos: int) -> float:
+        return MARGIN + (pos - lo) * scale
+
+    out = [f'<rect x="{x(a):.1f}" y="{y}" width="{(b - a) * scale:.1f}" height="14" fill="{FILL["molecule"]}"/>' for a, b in molecules]
+    for name, a, b, k in marks:
+        if k in ("tso", "r1"):
+            out.append(f'<rect x="{x(a):.1f}" y="{y}" width="{max((b - a) * scale, 3):.1f}" height="14" fill="{FILL[k]}"/>')
+    for name, a, b, k in marks:
+        if k == "adapter":
+            mid = (x(a) + x(b)) / 2
+            out += [f'<rect x="{mid - 2.5:.1f}" y="{y - 3}" width="5" height="20" fill="{FILL["adapter"]}"/>', text(mid, y - 8, name, 11, anchor="middle")]
+    a, b, label = site
+    mid = (x(a) + x(b)) / 2
+    out += [f'<rect x="{mid - 3:.1f}" y="{y - 3}" width="6" height="20" fill="{FILL["false"]}" stroke="#9A6A00" stroke-dasharray="3 2"/>',
+            text(mid + 3, y - 8, label, 11, anchor="end")]
+    for a, b, label in sreads:
+        right = x(a) > WIDTH / 2                                     # a bar in the right half carries its label right-aligned
+        out += [f'<rect x="{x(a):.1f}" y="{y + 26}" width="{(b - a) * scale:.1f}" height="9" fill="#FFFFFF" stroke="{INK}"/>',
+                text(x(b) if right else x(a), y + 49, label, 11, MUTED, anchor="end" if right else "start")]
+    return out
+
+
+def sequence_line(y: float, label: str, seq: str, runs: list[tuple[int, int, str]]) -> list[str]:
+    """One line of sequence in fixed-width type: its label above it, then the bases with the runs (start, end, kind)
+    on a coloured ground. Every piece of text is set to CHAR pixels per base, so the grounds fit under the bases."""
+    out = [text(MARGIN, y - 16, label, 11, MUTED)]
+    edges = sorted({0, len(seq), *[e for a, b, _ in runs for e in (a, b)]})
+    for a, b in zip(edges, edges[1:]):
+        k = next((k for s, e, k in runs if s <= a and b <= e), None)
+        x = MARGIN + a * CHAR
+        if k:
+            out.append(f'<rect x="{x:.1f}" y="{y - 12}" width="{(b - a) * CHAR:.1f}" height="16" fill="{FILL[k]}"/>')
+        out.append(f'<text x="{x:.1f}" y="{y}" font-family="Menlo, Consolas, \'DejaVu Sans Mono\', monospace" font-size="12" '
+                   f'fill="{"#FFFFFF" if k == "adapter" else INK}" textLength="{(b - a) * CHAR:.1f}" lengthAdjust="spacingAndGlyphs">{seq[a:b]}</text>')
+    return out
+
+
+def window(seq: str, lo: int, marks: list[tuple[str, int, int, str]], a: int, b: int) -> tuple[str, list[tuple[int, int, str]]]:
+    """The shown sequence from SEQ_FLANK bases before shown position a to SEQ_FLANK after b, with the marks that fall in it."""
+    w0, w1 = max(a - SEQ_FLANK, 0), min(b + SEQ_FLANK, len(seq))
+    return seq[w0:w1], [(max(s, w0) - w0, min(e, w1) - w0, k) for _, s, e, k in marks if s < w1 and e > w0]
+
+
+def drawing(name: str, row: dict, what: str, cut: dict, whole: dict) -> str:
+    """The drawing of one position: the read skera cuts and the read it leaves whole, to one scale, with their S-reads,
+    and the sequence at the real adapter, at the cut and at the uncut copy. cut and whole: zm, seq (the shown sequence),
+    marks (features in shown coordinates), molecules and sreads (shown coordinates), site (shown start and end)."""
+    scale = (WIDTH - 2 * MARGIN) / max(len(cut["seq"]), len(whole["seq"]))
+    letter, n = row["letter"], cut["site"][1] - cut["site"][0]
+    real = next(m for m in cut["marks"] if m[3] == "adapter" and m[1] > 0 and m[2] < len(cut["seq"]) - 1)
+    out = [text(MARGIN, 26, f"{name}, {row['position']}: skera cuts inside the cDNA", 15, weight="bold"),
+           text(MARGIN, 45, f"skera removes {what}", 12),
+           text(MARGIN, 61, f"when this sequence lies in the molecule after adapter {letter}, and leaves it whole in the other slots.", 12),
+           text(MARGIN, 92, f"Read {cut['zm']}: skera does not cut at the real adapter {letter} and cuts {n} bases out of the next molecule", 12, weight="bold")]
+    out += track(116, 0, scale, cut["marks"], cut["molecules"], cut["sreads"], (*cut["site"], f"{n} bases removed"))
+    out.append(text(MARGIN, 202, f"Read {whole['zm']}: the same sequence in the molecule between adapters {whole['left']} and {whole['right']} is left whole", 12, weight="bold"))
+    out += track(226, 0, scale, whole["marks"], whole["molecules"], whole["sreads"], (*whole["site"], "same bases, not cut"))
+    for y, label, part, (a, b) in ((322, f"Read {cut['zm']}, at the real adapter {letter} (TSO of the first molecule, adapter, Read1 of the second)", cut, real[1:3]),
+                                   (368, f"Read {cut['zm']}, at the cut: the {n} bases skera removes", cut, cut["site"]),
+                                   (414, f"Read {whole['zm']}, the same sequence in another slot: not cut", whole, whole["site"])):
+        out += sequence_line(y, label, *window(part["seq"], 0, part["marks"], a, b))
+    key = [("adapter", "adapter"), ("tso", "TSO"), ("r1", "Read1"), ("false", "bases skera removes"), ("molecule", "cDNA molecule")]
+    x = MARGIN
+    for k, label in key:
+        out += [f'<rect x="{x}" y="440" width="12" height="12" fill="{FILL[k]}"/>', text(x + 17, 450, label, 11, MUTED)]
+        x += 30 + 6.2 * len(label)
+    out.append(text(x + 10, 450, "white bars: the S-reads skera writes", 11, MUTED))
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} 466" width="{WIDTH}" height="466" role="img">\n'
+            f'<title>{escape(name)}: a skera false cut at transcript sequence</title>\n<rect width="{WIDTH}" height="466" fill="#FFFFFF"/>\n' + "\n".join(out) + "\n</svg>\n")
 
 
 def pick_positions(positions: pl.DataFrame) -> list[dict]:
@@ -161,7 +246,7 @@ def main(argv: list[str] | None = None) -> None:
                         & (((pl.col("start") - near).abs() <= EDGE) | ((pl.col("end") - near).abs() <= EDGE)))
         return f["start"][0], f["end"][0]
 
-    records = []
+    records, drawings = [], {}
     for row, (c, first, second, wrote), (zm2, p2, m2) in picks:
         zm, letter = c["zm"], row["letter"]
         name = row.get("gene") or row["position"].replace(":", "_")
@@ -180,6 +265,11 @@ def main(argv: list[str] | None = None) -> None:
                         f"({MAS_ORDER[dl1]} to {MAS_ORDER[dr1]}); {a2 - lo + 1}-{b2 - lo} ({MAS_ORDER[dl2]} to {MAS_ORDER[dr2]}). This position: "
                         f"{row['false_cuts']} false cuts in the calibration set; skera cuts {row['cut_after']} of its {row['copies_after']} copies in the "
                         f"molecule after adapter {letter} and {row['cut_other']} of {row['copies_other']} in other slots | " + ", ".join(f), s, mk, "cut", name))
+        shown_cut = {"zm": zm, "seq": s, "marks": mk, "molecules": [(first["start"] - lo, first["end"] - lo), (second["start"] - lo, second["end"] - lo)],
+                     "sreads": [(a1 - lo, b1 - lo, f"S-read {MAS_ORDER[dl1]} to {MAS_ORDER[dr1]}: a chimera, {b1 - a1:,} bases"),
+                                (a2 - lo, b2 - lo, f"S-read {MAS_ORDER[dl2]} to {MAS_ORDER[dr2]}: a fragment, {b2 - a2:,} bases")],
+                     "site": (c["cut_start"] - lo, c["cut_end"] - lo)}
+        what_short = f"{removed} ({len(removed)} bases, {edits} edit{'s' if edits != 1 else ''} from a part of {adapter})"
         s, f, mk = render(zm, a1, b1, [])
         records.append((f"{name}_cut_chimera {SAMPLE} zm={zm} read positions {a1 + 1}-{b1} | UPPERCASE: adapters; TSO and Read1 positions listed below | the S-read "
                         f"skera writes before the cut and labels {MAS_ORDER[dl1]} to {MAS_ORDER[dr1]}: one whole molecule, the real adapter {letter} and the first "
@@ -197,6 +287,10 @@ def main(argv: list[str] | None = None) -> None:
                         f"transcript sequence, with {same} at {p2 - lo2 + 1}-{p2 - lo2 + len(removed)}, in the molecule between adapters {m2['left_token']} and "
                         f"{m2['right_token']}: skera does not cut and writes the molecule as one S-read, {qs - lo2 + 1}-{qe - lo2} | " + ", ".join(f),
                         s, mk, "not_cut", name))
+        shown_whole = {"zm": zm2, "seq": s, "marks": mk, "molecules": [(m2["start"] - lo2, m2["end"] - lo2)], "left": m2["left_token"],
+                       "right": m2["right_token"], "sreads": [(qs - lo2, qe - lo2, f"one S-read, {qe - qs:,} bases: the whole molecule")],
+                       "site": (p2 - lo2, p2 - lo2 + len(removed))}
+        drawings[name] = drawing(name, row, what_short, shown_cut, shown_whole)
 
     with open(out_dir / "false_cut_sites.fasta", "w") as fh:
         for header, s, _, _, _ in records:
@@ -208,6 +302,8 @@ def main(argv: list[str] | None = None) -> None:
         page.append(f"<pre>{html_sequence(s, mk, WRAP, PAGE_LABEL)}</pre>")
     page.append("</main></body></html>")
     (out_dir / "false_cut_sites.html").write_text("\n".join(page))
+    for name, svg in drawings.items():
+        (out_dir / f"false_cut_sites_{name}.svg").write_text(svg)
     print(out_dir / "false_cut_sites.fasta", [(r[0].split()[0], len(r[1])) for r in records])
 
 

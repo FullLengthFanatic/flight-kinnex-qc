@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 466" width="980" height="466" role="img">
+<title>TUBA1B: a skera false cut at transcript sequence</title>
+<rect width="980" height="466" fill="#FFFFFF"/>
+<text x="20.0" y="26.0" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1B1F24" text-anchor="start">TUBA1B, chr12:49128550: skera cuts inside the cDNA</text>
+<text x="20.0" y="45.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="start">skera removes ATTCTGTCAGGTC (13 bases, 1 edit from a part of adapter C ACTCTGTCAGGTCCGAT)</text>
+<text x="20.0" y="61.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1B1F24" text-anchor="start">when this sequence lies in the molecule after adapter C, and leaves it whole in the other slots.</text>
+<text x="20.0" y="92.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="start">Read 3346043: skera does not cut at the real adapter C and cuts 13 bases out of the next molecule</text>
+<rect x="23.9" y="116" width="503.7" height="14" fill="#DDE2E7"/>
+<rect x="531.4" y="116" width="424.8" height="14" fill="#DDE2E7"/>
+<rect x="24.3" y="116" width="4.5" height="14" fill="#F4D2DF"/>
+<rect x="521.8" y="116" width="5.7" height="14" fill="#9CC3E6"/>
+<rect x="531.8" y="116" width="4.5" height="14" fill="#F4D2DF"/>
+<rect x="950.5" y="116" width="5.7" height="14" fill="#9CC3E6"/>
+<rect x="19.4" y="113" width="5" height="20" fill="#1B1F24"/>
+<text x="21.9" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="middle">B</text>
+<rect x="526.9" y="113" width="5" height="20" fill="#1B1F24"/>
+<text x="529.4" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="middle">C</text>
+<rect x="955.6" y="113" width="5" height="20" fill="#1B1F24"/>
+<text x="958.1" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="middle">D</text>
+<rect x="753.1" y="113" width="6" height="20" fill="#F6C445" stroke="#9A6A00" stroke-dasharray="3 2"/>
+<text x="759.1" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="end">13 bases removed</text>
+<rect x="23.9" y="142" width="730.8" height="9" fill="#FFFFFF" stroke="#1B1F24"/>
+<text x="23.9" y="165.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">S-read B to C: a chimera, 3,224 bases</text>
+<rect x="757.6" y="142" width="198.6" height="9" fill="#FFFFFF" stroke="#1B1F24"/>
+<text x="956.1" y="165.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="end">S-read C to D: a fragment, 876 bases</text>
+<text x="20.0" y="202.0" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1B1F24" text-anchor="start">Read 1445240: the same sequence in the molecule between adapters E and F is left whole</text>
+<rect x="23.9" y="226" width="404.6" height="14" fill="#DDE2E7"/>
+<rect x="24.3" y="226" width="4.5" height="14" fill="#F4D2DF"/>
+<rect x="422.8" y="226" width="5.7" height="14" fill="#9CC3E6"/>
+<rect x="19.4" y="223" width="5" height="20" fill="#1B1F24"/>
+<text x="21.9" y="218.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="middle">E</text>
+<rect x="427.9" y="223" width="5" height="20" fill="#1B1F24"/>
+<text x="430.4" y="218.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="middle">F</text>
+<rect x="224.5" y="223" width="6" height="20" fill="#F6C445" stroke="#9A6A00" stroke-dasharray="3 2"/>
+<text x="230.5" y="218.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#1B1F24" text-anchor="end">same bases, not cut</text>
+<rect x="23.9" y="252" width="404.6" height="9" fill="#FFFFFF" stroke="#1B1F24"/>
+<text x="23.9" y="275.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">one S-read, 1,785 bases: the whole molecule</text>
+<text x="20.0" y="306.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">Read 3346043, at the real adapter C (TSO of the first molecule, adapter, Read1 of the second)</text>
+<text x="20.0" y="322" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="111.0" lengthAdjust="spacingAndGlyphs">agacctgtatcccat</text>
+<rect x="131.0" y="310" width="185.0" height="16" fill="#9CC3E6"/>
+<text x="131.0" y="322" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="185.0" lengthAdjust="spacingAndGlyphs">gtactctgcgttgataccactgctt</text>
+<rect x="316.0" y="310" width="125.8" height="16" fill="#1B1F24"/>
+<text x="316.0" y="322" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#FFFFFF" textLength="125.8" lengthAdjust="spacingAndGlyphs">ACTCTGTCAGGTCCGAT</text>
+<text x="441.8" y="322" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="14.8" lengthAdjust="spacingAndGlyphs">ct</text>
+<rect x="456.6" y="310" width="148.0" height="16" fill="#F4D2DF"/>
+<text x="456.6" y="322" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="148.0" lengthAdjust="spacingAndGlyphs">acacgacgctcttccgatct</text>
+<text x="604.6" y="322" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="133.2" lengthAdjust="spacingAndGlyphs">tgctggcacgtgagttgc</text>
+<text x="20.0" y="352.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">Read 3346043, at the cut: the 13 bases skera removes</text>
+<text x="20.0" y="368" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="296.0" lengthAdjust="spacingAndGlyphs">gggaagtggatgcgggggtagggcaccaggttggtctgga</text>
+<rect x="316.0" y="356" width="96.2" height="16" fill="#F6C445"/>
+<text x="316.0" y="368" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="96.2" lengthAdjust="spacingAndGlyphs">ATTCTGTCAGGTC</text>
+<text x="412.2" y="368" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="296.0" lengthAdjust="spacingAndGlyphs">aacattcagggctccatcaaatctcagggaagcagtgatg</text>
+<text x="20.0" y="398.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">Read 1445240, the same sequence in another slot: not cut</text>
+<text x="20.0" y="414" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="296.0" lengthAdjust="spacingAndGlyphs">gggaagtggatgcggggatagggcaccaggttggtctgga</text>
+<rect x="316.0" y="402" width="96.2" height="16" fill="#F6C445"/>
+<text x="316.0" y="414" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="96.2" lengthAdjust="spacingAndGlyphs">ATTCTGTCAGGTC</text>
+<text x="412.2" y="414" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" fill="#1B1F24" textLength="296.0" lengthAdjust="spacingAndGlyphs">aacattcagggctccatcaaatctcagggaagcagtgatg</text>
+<rect x="20" y="440" width="12" height="12" fill="#1B1F24"/>
+<text x="37.0" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">adapter</text>
+<rect x="93.4" y="440" width="12" height="12" fill="#9CC3E6"/>
+<text x="110.4" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">TSO</text>
+<rect x="142.0" y="440" width="12" height="12" fill="#F4D2DF"/>
+<text x="159.0" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">Read1</text>
+<rect x="203.0" y="440" width="12" height="12" fill="#F6C445"/>
+<text x="220.0" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">bases skera removes</text>
+<rect x="350.8" y="440" width="12" height="12" fill="#DDE2E7"/>
+<text x="367.8" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">cDNA molecule</text>
+<text x="471.4" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#5B636E" text-anchor="start">white bars: the S-reads skera writes</text>
+</svg>

@@ -10,6 +10,9 @@ numbers from other outputs of the same run:
   <!--table false_cut_positions-->    the transcript positions with most false cuts, from
                                        docs/false_cut_sites/false_cut_positions.tsv
   <!--excerpt skera_false_cut-->       ten lines of examples/example_reads.fasta, record skera_false_cut
+  <!--excerpt false_cut_sites-->       for each position of examples/false_cut_sites.fasta its drawing
+                                       (examples/false_cut_sites_<name>.svg), the bases skera removes set against the
+                                       adapter, and the lines of the records <name>_cut and <name>_not_cut that hold them
 The claims the Note pins to the data (render.check_claims) are checked first; build stops on one that no longer holds.
 The docs are built from the Note of the full study rerun, report/numbers.json and report/tables/ (the defaults), which
 tests/test_golden.py holds to the numbers and tables computed from the v10 inputs (tests/golden/), apart from the
@@ -19,9 +22,11 @@ Usage: docs/build_docs.py [--numbers PATH] [--tables DIR]
 """
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
+import edlib
 import polars as pl
 
 REPO = Path(__file__).resolve().parent.parent
@@ -32,6 +37,7 @@ NUMBERS = REPO / "report" / "numbers.json"
 TABLES = REPO / "report" / "tables"
 FASTA = REPO / "examples" / "example_reads.fasta"
 SITES = REPO / "docs" / "false_cut_sites"
+SITE_FASTA = REPO / "examples" / "false_cut_sites.fasta"
 POSITIONS_SHOWN = 8
 LIBRARIES = ("ND", "HM", "kin")
 # The rows of the false-cut table: column of fig1_skera_false_cut_anatomy.tsv, label, format. "Those" are the false cuts
@@ -78,10 +84,46 @@ def positions_table(sites: Path = SITES) -> str:
     return "\n".join(out)
 
 
-def excerpt(fasta: Path, name: str = "skera_false_cut") -> str:
-    """Ten lines of the record: its header up to the first " | ", and the FASTA lines that hold the first adapter, the real D
-    and the site skera called D, each line led by the position of its first base and followed by a line of carets under
-    the feature, with the feature's name and positions as the header gives them (1-based, on the shown sequence)."""
+def alignment(removed: str, adapter: str, name: str) -> str:
+    """Three lines: the bases skera removes, a bar under each base that equals the adapter, and the adapter `name` with
+    the part they match best set under them."""
+    a = edlib.align(removed, adapter, mode="HW", task="path")
+    nice = edlib.getNiceAlignment(a, removed, adapter)
+    start, end = a["locations"][0]
+    labels = ("bases skera removes", "", name)
+    width = max(len(x) for x in labels) + 2
+    rows = (" " * start + nice["query_aligned"], " " * start + nice["matched_aligned"].replace(".", " "),
+            adapter[:start] + nice["target_aligned"] + adapter[end + 1:])
+    return "\n".join(f"{label:<{width}}{row}".rstrip() for label, row in zip(labels, rows))
+
+
+def site_examples(fasta: Path = SITE_FASTA) -> str:
+    """For each position of the false-cut examples: its drawing, then as text the bases skera removes against the adapter,
+    the lines of the cut read that hold its first adapter, the real adapter and the removed bases, and the line of the
+    uncut read that holds the same bases."""
+    text, out = fasta.read_text(), []
+    for name in re.findall(r"^>(\S+)_cut ", text, flags=re.M):
+        if name.endswith("_not"):                                # the record <name>_not_cut
+            continue
+        header = text.split(f">{name}_cut ")[1].splitlines()[0]
+        removed, rc, letter, adapter, position = re.search(
+            r"removes ([ACGT]+) \(\d+ bases, \d+ edits? from a part of (the reverse complement of )?adapter (\w),? ([ACGT]+)\), "
+            r"transcript position (\S+),", header).groups()
+        first = header.rsplit(" | ", 1)[1].split(" ", 1)[0]
+        cut = excerpt(fasta, f"{name}_cut", {first: f"adapter {first}", f"{letter}(real)": f"the real adapter {letter}, where skera does not cut",
+                                             "removed": f"the bases skera removes and labels {letter}"})
+        whole = excerpt(fasta, f"{name}_not_cut", {"same_bases": "the same bases in another slot, not cut"})
+        against = alignment(removed, adapter, f"adapter {letter}" + (", reverse complement" if rc else ""))
+        out.append(f"**{name}, {position}.**\n\n![{name}: the read skera cuts, the S-reads it writes, and the same sequence left whole in another read]"
+                   f"(../examples/false_cut_sites_{name}.svg)\n\n```text\n{against}\n\n{cut}\n\n{whole}\n```")
+    return "\n\n".join(out)
+
+
+def excerpt(fasta: Path, name: str = "skera_false_cut", marks: dict[str, str] | None = None) -> str:
+    """Lines of the record: its header up to the first " | ", and the FASTA lines that hold the features named in marks
+    (label -> what it is; by default the first adapter, the real D and the site skera called D of the record
+    skera_false_cut, ten lines in all), each line led by the position of its first base and followed by a line of carets
+    under the feature, with the feature's name and positions as the header gives them (1-based, on the shown sequence)."""
     record = fasta.read_text().split(f">{name} ")[1].split("\n>")[0].splitlines()
     header, lines = f">{name} " + record[0], record[1:]
     wrap = len(lines[0])
@@ -91,7 +133,7 @@ def excerpt(fasta: Path, name: str = "skera_false_cut") -> str:
         features.setdefault(label, tuple(int(x) for x in span.split("-")))
     width = len(str(len(lines) * wrap))
     out, last = [header.split(" | ")[0]], -1
-    for label, what in EXCERPT_MARKS.items():
+    for label, what in (marks or EXCERPT_MARKS).items():
         start, end = features[label]
         first, final = (start - 1) // wrap, (end - 1) // wrap
         if first > last + 1:
@@ -111,7 +153,7 @@ def build(numbers_path: Path, tables: Path) -> dict[Path, str]:
     check_claims(tables, numbers)
     numbers |= site_numbers()
     slots = {"<!--table false_cuts_by_library-->": false_cut_table(tables), "<!--table false_cut_positions-->": positions_table(),
-             "<!--excerpt skera_false_cut-->": f"```text\n{excerpt(FASTA)}\n```"}
+             "<!--excerpt skera_false_cut-->": f"```text\n{excerpt(FASTA)}\n```", "<!--excerpt false_cut_sites-->": site_examples()}
     out = {}
     for source in [REPO / "README.md.in", *sorted((REPO / "docs").glob("*.md.in"))]:
         text = source.read_text()

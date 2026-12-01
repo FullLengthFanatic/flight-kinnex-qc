@@ -36,7 +36,9 @@ A false cut could have two causes. skera may cut at a stretch of cDNA that resem
 
 For each of the {sites_positions_searched|fmt} positions we took the sequence of one read at the cut, the removed bases with 14 bases on either side, and searched every read skera passes for it, by exact match on both strands. That gave {sites_copies|fmt} copies. skera cut {sites_cut_after_share|pct1} of the {sites_copies_after|fmt} copies that lie in the molecule after the real adapter of the same letter (after it in read direction), {sites_cut_before_share|pct2} of the {sites_copies_before|fmt} copies in the molecule before that adapter and {sites_cut_other_share|pct2} of the {sites_copies_other|fmt} copies in any other slot. One cDNA sequence is cut in one slot of the array and left whole in the others.
 
-`examples/false_cut_sites.fasta` shows two of these positions in real reads (coloured view: `examples/false_cut_sites.html`). For each there is the stretch of a read where skera cuts, the two S-reads it writes from that stretch (a chimera and a fragment), and a read in which the same sequence sits in another slot and is written whole.
+Two of these positions in real reads follow, each as a drawing and as lines of `examples/false_cut_sites.fasta`, which holds the whole records (coloured view: `examples/false_cut_sites.html`). The drawing shows the read where skera cuts with the two S-reads it writes from it, a chimera and a fragment, and a read in which the same sequence sits in another slot and is written whole. In the text under each drawing, uppercase marks the adapters and the bases skera removes, and positions count on the stretch of the read that the record shows.
+
+<!--excerpt false_cut_sites-->
 
 The tests do not show why skera takes the shorter match over the complete adapter that lies just before it. The documentation does not say how adapters are matched (below), and we have not seen skera's code.
 
