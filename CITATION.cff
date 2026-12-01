@@ -10,6 +10,9 @@ date-released: "2026-12-01"
 doi: "10.5281/zenodo.24092254"
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24720195"
+    description: "The Zenodo archive of version 1.1.0"
+  - type: doi
     value: "10.5281/zenodo.24092255"
     description: "The Zenodo archive of version 1.0.0"
 repository-code: "https://github.com/FullLengthFanatic/flight-kinnex-qc"

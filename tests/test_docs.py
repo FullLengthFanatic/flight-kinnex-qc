@@ -331,6 +331,6 @@ def test_citation_cff():
     for line in ['cff-version: 1.2.0', 'version: "1.1.0"', 'date-released: "2026-12-01"', 'license: MIT', 'family-names: Picelli', 'given-names: Simone',
                  'orcid: "https://orcid.org/0000-0002-1747-614X"', 'repository-code: "https://github.com/FullLengthFanatic/flight-kinnex-qc"']:
         assert line in cff, line
-    assert 'doi: "10.5281/zenodo.24092254"' in cff and 'value: "10.5281/zenodo.24092255"' in cff
+    assert 'doi: "10.5281/zenodo.24092254"' in cff and 'value: "10.5281/zenodo.24092255"' in cff and 'value: "10.5281/zenodo.24720195"' in cff
     assert "https://skera.how" in cff and "https://github.com/PacificBiosciences/pbbioconda/issues/608" in cff
     assert "\u2013" not in cff and "\u2014" not in cff and banned_hits(cff) == []
