@@ -36,7 +36,7 @@ One such read from ND, as stored in `examples/example_reads.fasta` (record `sker
 
 **3. Long molecules get slightly shorter partners.** For long cDNA molecules (4 kb or more), their partners in the same array average {partners_shorter_bp_min|f0} to {partners_shorter_bp_max|f0} bp shorter than if their lengths were randomly shuffled across arrays, under 1% of the mean partner. A limit on total array length explains it; neighbours in an array show at most a small preference by length.
 
-**4. ArgenTag cDNA makes mirror arrays too.** {arg_mirror_share|pct1} of ArgenTag's 8-fold HiFi reads are mirror arrays, with {arg_tso_tso_per_1000|f1} TSO-TSO molecules per 1,000, although ArgenTag describes its cDNA as TSO artifact-free. We counted them in the whole reads that skera did not pass; mirror reads that skera passed are missing, so the share is a slight underestimate.
+**4. ArgenTag cDNA makes mirror arrays too.** {arg_mirror_share|pct1} of ArgenTag's 8-fold HiFi reads are mirror arrays, with {arg_tso_tso_per_1000|f1} TSO-TSO molecules per 1,000. We counted them in the whole reads that skera did not pass; mirror reads that skera passed are missing, so the share is a slight underestimate.
 
 The Supplementary Note has every figure and table: `report/supplementary_note.html` and `report/supplementary_note.pdf`, with the source data of each figure in `report/tables/` and every number of its text in `report/numbers.json`.
 

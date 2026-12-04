@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- README, finding 4: it states the two ArgenTag numbers only; the comparison with ArgenTag's own description of its cDNA is taken out. No number and no analysis changed.
+
 - Zenodo DOI of version 1.1.0 in `CITATION.cff`: 10.5281/zenodo.24720195. Zenodo made two records for the release, with the same archive: the one named here, which Zenodo lists as the latest version and whose DOI resolves, and record 24719914, created ten minutes earlier, whose DOI did not resolve on the day of the release. The DOI of every version, 10.5281/zenodo.24092254, is unchanged.
 
 ## 1.1.0 (2026-12-01)
