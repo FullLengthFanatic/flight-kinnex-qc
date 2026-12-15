@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `docs/supplementary_methods.md` (Limits): the cell line of the calibration library is named HEK293T (it read HEK293). The same word is changed in the README of the analysis package. No number and no analysis changed.
+
 - README, finding 4: it states the two ArgenTag numbers only; the comparison with ArgenTag's own description of its cDNA is taken out. No number and no analysis changed.
 
 - The Note, summary box on ArgenTag: the same comparison is taken out (`study/report/template.html`); the Note is rebuilt with the render step alone (`report/supplementary_note.html` and `.pdf`). One sentence differs, no number and no figure. `tests/golden/allowed_changes.txt` lists the token "1,000," that lost its comma.
