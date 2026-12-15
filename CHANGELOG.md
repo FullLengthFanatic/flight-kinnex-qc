@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Zenodo DOI of version 1.1.1 in `CITATION.cff`: 10.5281/zenodo.25235722.
+
 ## 1.1.1 (2026-12-15)
 
 - Wording only. No analysis was run again: `report/numbers.json` and section 8 of the Note name version 1.1.0, with which the numbers were computed.
