@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 (2026-12-15)
+
+- Wording only. No analysis was run again: `report/numbers.json` and section 8 of the Note name version 1.1.0, with which the numbers were computed.
 
 - `docs/supplementary_methods.md` (Limits): the cell line of the calibration library is named HEK293T (it read HEK293). The same word is changed in the README of the analysis package. No number and no analysis changed.
 
