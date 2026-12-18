@@ -64,12 +64,16 @@ uv tool install .
 
 Without uv, `pip install .` does the same. Use a fresh Python 3.12 environment for it: the package pins exact versions of numpy, polars, pysam and its other dependencies, and pip would change them in an environment you already use.
 
+It runs on Linux and needs no special hardware. It is tested on Ubuntu with Python 3.12, by the automatic tests on GitHub and on our machine. The pinned versions are in `pyproject.toml`, under `dependencies`. Installing takes about 10 seconds with uv and under a minute with pip.
+
 To try it without data, make the six synthetic reads the tests use (three complete arrays, one of them with a false cut, two TSO-TSO mirrors and an R1-R1 mirror, with their S-reads) and check all six, from the repository folder (after `pip install .`, plain `python` works in place of `uv run python`):
 
 ```
 uv run python tests/make_test_bam.py qc/test_bam
 kinnex-qc run --hifi qc/test_bam/hifi.bam --sreads qc/test_bam/sreads.bam --fraction 1 --out qc/
 ```
+
+The run takes about 4 seconds and writes `qc/report.html`. Expect six reads in it: three complete arrays, one of them with a false cut of skera, and three mirror arrays, two with a TSO-TSO molecule at the junction and one with an R1-R1 molecule.
 
 On your own data, run it on the HiFi BAM of one SMRT Cell, with skera's S-read BAM if you have it:
 

@@ -4,6 +4,8 @@
 
 - Zenodo DOI of version 1.1.1 in `CITATION.cff`: 10.5281/zenodo.25235722.
 
+- README, Check your own data: it states the operating system, the Python version of the tests, the install time, and the run time and result of the trial run on the six synthetic reads. No number and no analysis changed.
+
 ## 1.1.1 (2026-12-15)
 
 - Wording only. No analysis was run again: `report/numbers.json` and section 8 of the Note name version 1.1.0, with which the numbers were computed.
